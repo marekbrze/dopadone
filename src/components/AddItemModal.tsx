@@ -29,11 +29,11 @@ export function AddItemModal({ title, placeholder, onAdd, onClose }: Props) {
             placeholder={placeholder}
             value={name}
             onChange={e => setName(e.target.value)}
-            aria-label="Nazwa elementu"
+            aria-label="Name elementu"
           />
           <div className="modal-actions">
-            <button type="submit">Dodaj</button>
-            <button type="button" className="cancel" onClick={onClose}>Anuluj</button>
+            <button type="submit">Add</button>
+            <button type="button" className="cancel" onClick={onClose}>Cancel</button>
           </div>
         </form>
       </div>

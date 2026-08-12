@@ -43,9 +43,9 @@ const priorityColors: Record<Task['priority'], string> = {
 };
 
 const energyLabels: Record<string, string> = {
-  low: 'Niski',
-  medium: 'Średni',
-  high: 'Wysoki',
+  low: 'Low',
+  medium: 'Medium',
+  high: 'High',
 };
 
 export default function App() {
@@ -366,7 +366,7 @@ export default function App() {
   if (!data) {
     return (
       <div className="app" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh' }}>
-        <div style={{ opacity: 0.5, fontStyle: 'italic' }}>Ładowanie…</div>
+        <div style={{ opacity: 0.5, fontStyle: 'italic' }}>Loading…</div>
       </div>
     );
   }
@@ -1117,12 +1117,12 @@ export default function App() {
           <span /><span /><span />
         </button>
         <div className="logo">Dopadone</div>
-        <nav className="view-tabs" aria-label="Widoki główne">
+        <nav className="view-tabs" aria-label="Main views">
           <button
             className={`view-tab ${currentView === 'today' ? 'active' : ''}`}
             onClick={() => setCurrentView('today')}
             data-tour="today"
-          >Dziś</button>
+          >Today</button>
           <button
             className={`view-tab inbox-tab ${currentView === 'inbox' ? 'active' : ''}`}
             onClick={() => setCurrentView('inbox')}
@@ -1138,7 +1138,7 @@ export default function App() {
               className={`view-tab processing-tab ${currentView === 'processing' ? 'active' : ''}`}
               onClick={() => setCurrentView('processing')}
             >
-              Procesowanie
+              Processing
               <span className="inbox-badge">{processingBadgeCount}</span>
             </button>
           )}
@@ -1146,33 +1146,33 @@ export default function App() {
             className={`view-tab ${currentView === 'plan' ? 'active' : ''}`}
             onClick={() => setCurrentView('plan')}
             data-tour="plan"
-          >Projekty</button>
+          >Projects</button>
           <button
             className={`view-tab ${currentView === 'agenda' ? 'active' : ''}`}
             onClick={() => setCurrentView('agenda')}
             data-tour="agenda"
-          >Kalendarz</button>
+          >Calendar</button>
           <button
             className={`view-tab ${currentView === 'daily-practice' ? 'active' : ''}`}
             onClick={() => setCurrentView('daily-practice')}
-          >Praktyka</button>
+          >Practice</button>
         </nav>
-        <button className="quick-add-btn" onClick={() => setModal('inbox-add')} title="Dodaj zadanie do Inboxu (Cmd+Shift+Spacja)">+ Zadanie</button>
+        <button className="quick-add-btn" onClick={() => setModal('inbox-add')} title="Add task to Inbox (Cmd+Shift+Space)">+ Task</button>
         <AmbientSoundWidget />
-        <button className="settings-btn" onClick={() => setModal('settings')} title="Ustawienia" data-tour="settings">
-          ⚙ Ustawienia
+        <button className="settings-btn" onClick={() => setModal('settings')} title="Settings" data-tour="settings">
+          ⚙ Settings
         </button>
       </header>
 
       {mobileNavOpen && (
         <div className="mobile-nav-overlay" onClick={() => setMobileNavOpen(false)} role="dialog" aria-modal="true" id="mobile-nav">
           <div className="mobile-nav-panel" onClick={e => e.stopPropagation()}>
-            <button className="mobile-nav-close" onClick={() => setMobileNavOpen(false)} aria-label="Zamknij nawigację">✕</button>
+            <button className="mobile-nav-close" onClick={() => setMobileNavOpen(false)} aria-label="Close navigation">✕</button>
             <nav className="mobile-nav-items">
               <button
                 className={`mobile-nav-item ${currentView === 'today' ? 'active' : ''}`}
                 onClick={() => { setCurrentView('today'); setMobileNavOpen(false); }}
-              >Dziś</button>
+              >Today</button>
               <button
                 className={`mobile-nav-item ${currentView === 'inbox' ? 'active' : ''}`}
                 onClick={() => { setCurrentView('inbox'); setMobileNavOpen(false); }}
@@ -1187,22 +1187,22 @@ export default function App() {
                   className={`mobile-nav-item ${currentView === 'processing' ? 'active' : ''}`}
                   onClick={() => { setCurrentView('processing'); setMobileNavOpen(false); }}
                 >
-                  Procesowanie
+                  Processing
                   <span className="mobile-nav-badge">{processingBadgeCount}</span>
                 </button>
               )}
               <button
                 className={`mobile-nav-item ${currentView === 'plan' ? 'active' : ''}`}
                 onClick={() => { setCurrentView('plan'); setMobileNavOpen(false); }}
-              >Projekty</button>
+              >Projects</button>
               <button
                 className={`mobile-nav-item ${currentView === 'agenda' ? 'active' : ''}`}
                 onClick={() => { setCurrentView('agenda'); setMobileNavOpen(false); }}
-              >Kalendarz</button>
+              >Calendar</button>
               <button
                 className={`mobile-nav-item ${currentView === 'daily-practice' ? 'active' : ''}`}
                 onClick={() => { setCurrentView('daily-practice'); setMobileNavOpen(false); }}
-              >Praktyka</button>
+              >Practice</button>
             </nav>
           </div>
         </div>
@@ -1220,20 +1220,20 @@ export default function App() {
               {area.name}
             </button>
           ))}
-          <button className="area-tab add-tab" onClick={() => setModal('area')}>+ Obszar</button>
+          <button className="area-tab add-tab" onClick={() => setModal('area')}>+ Area</button>
           <button
             className={`area-tab archived-toggle-btn${showArchivedProjects ? ' active' : ''}`}
             onClick={() => setShowArchivedProjects(v => !v)}
-            title={showArchivedProjects ? 'Ukryj zarchiwizowane' : 'Pokaż zarchiwizowane'}
+            title={showArchivedProjects ? 'Hide archived' : 'Show archived'}
           >
-            📦 Archiwum
+            📦 Archive
           </button>
           <button
             className="area-tab review-tab"
             onClick={() => { setReviewAreaId(selectedAreaId); setCurrentView('project-review'); }}
-            title="Przeglądaj projekty tego obszaru"
+            title="Review projects in this area"
           >
-            🔄 Przegląd
+            🔄 Review
           </button>
         </nav>
       )}
@@ -1404,8 +1404,8 @@ export default function App() {
             onClick={() => toggleColumn('lifters')}
             onKeyDown={e => handleColumnKeydown(e, 'lifters')}
           >
-            <h2 id="column-header-lifters">Podobszary</h2>
-            <button aria-label="Dodaj obszar" onClick={e => { e.stopPropagation(); setModal('lifter'); }}>+</button>
+            <h2 id="column-header-lifters">Subareas</h2>
+            <button aria-label="Add subarea" onClick={e => { e.stopPropagation(); setModal('lifter'); }}>+</button>
           </div>
           <div
             className="column-body"
@@ -1413,7 +1413,7 @@ export default function App() {
             role="region"
             aria-labelledby="column-header-lifters"
           >
-            {lifters.length === 0 && <p className="empty-hint">Brak podobszarów w tym obszarze</p>}
+            {lifters.length === 0 && <p className="empty-hint">No subareas in this area</p>}
             {lifters.map(l => (
               <div
                 key={l.id}
@@ -1458,9 +1458,9 @@ export default function App() {
             onClick={() => toggleColumn('projects')}
             onKeyDown={e => handleColumnKeydown(e, 'projects')}
           >
-            <h2 id="column-header-projects">Projekty</h2>
+            <h2 id="column-header-projects">Projects</h2>
             <div className="header-actions">
-              <button aria-label="Dodaj projekt" onClick={e => { e.stopPropagation(); setModal('project'); }}>+</button>
+              <button aria-label="Add project" onClick={e => { e.stopPropagation(); setModal('project'); }}>+</button>
             </div>
           </div>
           <div
@@ -1470,7 +1470,7 @@ export default function App() {
             aria-labelledby="column-header-projects"
           >
             {rootProjects.length === 0 && (
-              <p className="empty-hint">Brak projektów{selectedLifterId ? ' dla tego podobszaru' : ''}</p>
+              <p className="empty-hint">No projects{selectedLifterId ? ' in this subarea' : ''}</p>
             )}
             <ProjectTree
               projects={rootProjects}
@@ -1514,14 +1514,14 @@ export default function App() {
                 <button
                   className={`column-tab ${projectTab === 'tasks' ? 'active' : ''}`}
                   onClick={() => setProjectTab('tasks')}
-                >Zadania</button>
+                >Tasks</button>
                 <button
                   className={`column-tab ${projectTab === 'notes' ? 'active' : ''}`}
                   onClick={() => setProjectTab('notes')}
-                >Notatki</button>
+                >Notes</button>
               </div>
             ) : (
-              <h2 id="column-header-tasks">Zadania</h2>
+              <h2 id="column-header-tasks">Tasks</h2>
             )}
           </div>
           {projectTab === 'tasks' && (() => {
@@ -1533,14 +1533,14 @@ export default function App() {
               role="region"
               aria-labelledby="column-header-tasks"
             >
-              {!selectedProjectId && !isAggregatedView && <p className="empty-hint">Wybierz projekt, aby zobaczyć zadania</p>}
+              {!selectedProjectId && !isAggregatedView && <p className="empty-hint">Select a project to see tasks</p>}
               {selectedProjectId && (
                 <div className="task-quick-add">
                   <input
                     className="task-quick-add-input"
                     type="text"
-                    aria-label="Nowe zadanie"
-                    placeholder="Dodaj zadanie..."
+                    aria-label="New task"
+                    placeholder="Add a task..."
                     value={quickAddTaskName}
                     onChange={e => setQuickAddTaskName(e.target.value)}
                     onKeyDown={e => {
@@ -1607,7 +1607,7 @@ export default function App() {
                     className="block-done-toggle"
                     onClick={() => setShowPlanDone(v => !v)}
                   >
-                    {showPlanDone ? '▾' : '▸'} Ukończone ({doneTasks.length})
+                    {showPlanDone ? '▾' : '▸'} Completed ({doneTasks.length})
                   </button>
                   {showPlanDone && doneTasks.map(task => {
                     const ctx = task.contextId ? contextsMap.get(task.contextId) : undefined;
@@ -1640,7 +1640,7 @@ export default function App() {
               {isAggregatedView && (
                 <>
                   {aggregatedTasksByProject.length === 0 && (
-                    <p className="empty-hint">Brak zadań w projektach tego podobszaru</p>
+                    <p className="empty-hint">No tasks in this subarea's projects</p>
                   )}
                   {aggregatedTasksByProject.map(({ project, undone, done }) => (
                     <div key={project.id} className="aggregated-project-group">
@@ -1681,7 +1681,7 @@ export default function App() {
                         );
                       })}
                       {done.length > 0 && (
-                        <div className="aggregated-done-count">Ukończone: {done.length}</div>
+                        <div className="aggregated-done-count">Completed: {done.length}</div>
                       )}
                     </div>
                   ))}
@@ -1705,7 +1705,7 @@ export default function App() {
             <div className="column-body column-body-notes" role="region">
               <div className="aggregated-notes">
                 {aggregatedNotesByProject.length === 0 && (
-                  <p className="empty-hint">Brak notatek w projektach tego podobszaru</p>
+                  <p className="empty-hint">No notes in this subarea's projects</p>
                 )}
                 {aggregatedNotesByProject.map(({ project, notes }) => (
                   <div key={project.id} className="aggregated-project-group">
@@ -1726,7 +1726,7 @@ export default function App() {
                             {note.content.length > 120 ? '…' : ''}
                           </div>
                           <div className="aggregated-note-meta">
-                            {new Date(note.updatedAt).toLocaleDateString('pl-PL', {
+                            {new Date(note.updatedAt).toLocaleDateString('en-GB', {
                               day: 'numeric', month: 'short', year: 'numeric',
                             })}
                           </div>
@@ -1756,7 +1756,7 @@ export default function App() {
           const lifter = data.lifters.find(l => l.id === editingLifterId);
           return lifter ? (
             <ItemDetailPanel
-              title="Podobszar"
+              title="Subarea"
               name={lifter.name}
               onRename={n => renameLifter(editingLifterId, n)}
               onDelete={() => { deleteLifter(editingLifterId); setEditingLifterId(null); }}
@@ -1787,10 +1787,10 @@ export default function App() {
         })()}
       </main>
 
-      {modal === 'area' && <AddItemModal title="Nowy obszar" placeholder="np. Finanse" onAdd={addArea} onClose={() => setModal(null)} />}
-      {modal === 'lifter' && <AddItemModal title="Nowy podobszar" placeholder="np. Samochód" onAdd={addLifter} onClose={() => setModal(null)} />}
-      {modal === 'project' && <AddItemModal title="Nowy projekt" placeholder="np. Remont łazienki" onAdd={n => addProject(n)} onClose={() => setModal(null)} />}
-      {modal === 'inbox-add' && <AddItemModal title="Dodaj do Inboxu" placeholder="np. Zadzwoń do dentysty" onAdd={name => addInboxTask(name).then(() => {})} onClose={() => setModal(null)} />}
+      {modal === 'area' && <AddItemModal title="New area" placeholder="e.g. Finances" onAdd={addArea} onClose={() => setModal(null)} />}
+      {modal === 'lifter' && <AddItemModal title="New subarea" placeholder="e.g. Car" onAdd={addLifter} onClose={() => setModal(null)} />}
+      {modal === 'project' && <AddItemModal title="New project" placeholder="e.g. Bathroom renovation" onAdd={n => addProject(n)} onClose={() => setModal(null)} />}
+      {modal === 'inbox-add' && <AddItemModal title="Add to Inbox" placeholder="e.g. Call the dentist" onAdd={name => addInboxTask(name).then(() => {})} onClose={() => setModal(null)} />}
       {modal === 'inbox-import' && (
         <ImportInboxModal
           onImport={async (names) => { for (const name of names) await addInboxTask(name); }}

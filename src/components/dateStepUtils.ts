@@ -11,11 +11,11 @@ export function addDays(dateStr: string, days: number): string {
   return localDateStr(d);
 }
 
-const MONTHS_SHORT = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function formatPlannedDate(date: string, today: string): string {
-  if (date === today) return 'dziś';
-  if (date === addDays(today, 1)) return 'jutro';
+  if (date === today) return 'today';
+  if (date === addDays(today, 1)) return 'tomorrow';
   const d = new Date(date + 'T00:00:00');
   const todayYear = parseInt(today.slice(0, 4));
   const day = d.getDate();
@@ -47,14 +47,14 @@ export type DateOption = { key: string; label: string; date: string | null; isNe
 
 export function getDateOptions(today: string): DateOption[] {
   return [
-    { key: '1', label: 'Dziś',              date: today },
-    { key: '2', label: 'Jutro',             date: addDays(today, 1) },
+    { key: '1', label: 'Today',              date: today },
+    { key: '2', label: 'Tomorrow',             date: addDays(today, 1) },
     { key: '3', label: 'Weekend',           date: nextSaturday(today) },
-    { key: '4', label: 'Następny tydzień',  date: nextMonday(today) },
-    { key: '5', label: 'Za tydzień',        date: addDays(today, 7) },
-    { key: '6', label: 'Następny miesiąc',  date: firstOfNextMonth(today) },
+    { key: '4', label: 'Next week',  date: nextMonday(today) },
+    { key: '5', label: 'In a week',        date: addDays(today, 7) },
+    { key: '6', label: 'Next month',  date: firstOfNextMonth(today) },
     { key: '7', label: 'Inna data',         date: null, isCustom: true },
-    { key: 'n', label: 'Następne / Dowolnie', date: null, isNext: true },
+    { key: 'n', label: 'Next / Any', date: null, isNext: true },
   ];
 }
 

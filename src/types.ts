@@ -50,8 +50,8 @@ export interface Task {
   blocking: boolean;
   startDate?: string | null;    // "YYYY-MM-DD"
   endDate?: string | null;      // "YYYY-MM-DD"
-  plannedDate?: string | null;  // "YYYY-MM-DD" — dzień, na który zadanie jest zaplanowane
-  isNext?: boolean;             // true = następne/dowolnie — przetworzone, bez konkretnej daty
+  plannedDate?: string | null;  // "YYYY-MM-DD" — the date the task is scheduled for
+  isNext?: boolean;             // true = next/anytime — processed, with no specific date
   order?: number;
 }
 
@@ -68,7 +68,7 @@ export interface WorkBlock {
   projectIds: string[];
   contextIds: string[];
   effortLevels?: Effort[];
-  showOnlyDue?: boolean;   // true = tylko zadania z plannedDate <= block.date
+  showOnlyDue?: boolean;   // true = only tasks with plannedDate <= block.date
   color?: string;
   notes?: string;
 }

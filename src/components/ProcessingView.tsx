@@ -29,9 +29,9 @@ interface ProcessingStep {
 }
 
 const ENERGY_OPTIONS: { key: string; value: Effort; label: string; color: string }[] = [
-  { key: '1', value: 'low',    label: 'Niski',   color: '#5a7a5e' },
-  { key: '2', value: 'medium', label: 'Średni',  color: '#a07830' },
-  { key: '3', value: 'high',   label: 'Wysoki',  color: '#a33a2a' },
+  { key: '1', value: 'low',    label: 'Low',   color: '#5a7a5e' },
+  { key: '2', value: 'medium', label: 'Medium',  color: '#a07830' },
+  { key: '3', value: 'high',   label: 'High',  color: '#a33a2a' },
 ];
 
 const OPTION_KEYS = ['1','2','3','4','5','6','7','8','9','0','a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t'];
@@ -667,7 +667,7 @@ export function ProcessingView({ tasks, projects, areas, lifters, contexts, onUp
       <div className="processing-view">
         <div className="proc-summary">
           {nothingToDo ? (
-            <div className="proc-all-done">Wszystko gotowe, brak zadań do przetworzenia.</div>
+            <div className="proc-all-done">Everything is done — no tasks to process.</div>
           ) : (
             <>
               <div className="proc-summary-title">Do przetworzenia</div>
@@ -694,7 +694,7 @@ export function ProcessingView({ tasks, projects, areas, lifters, contexts, onUp
                 </div>
               </div>
               <button className="proc-start-btn" onClick={startSession}>
-                Rozpocznij <kbd>↵</kbd>
+                Start <kbd>↵</kbd>
               </button>
             </>
           )}
@@ -709,12 +709,12 @@ export function ProcessingView({ tasks, projects, areas, lifters, contexts, onUp
       <div className="processing-view">
         <div className="proc-done">
           <div className="proc-done-icon">✓</div>
-          <div className="proc-done-title">Przetworzono {processedCount} {processedCount === 1 ? 'zadanie' : processedCount < 5 ? 'zadania' : 'zadań'}</div>
+          <div className="proc-done-title">Przetworzono {processedCount} {processedCount === 1 ? 'task' : 'tasks'}</div>
           <button className="proc-start-btn" onClick={onNavigateToToday}>
-            Przejdź do Dziś
+            Go to Today
           </button>
           <button className="proc-skip-btn" onClick={() => setScreen('summary')}>
-            Wróć do podsumowania
+            Back to summary
           </button>
         </div>
       </div>
@@ -725,8 +725,8 @@ export function ProcessingView({ tasks, projects, areas, lifters, contexts, onUp
   if (!currentTask || !currentStep) return null;
 
   const taskStepsInSession = allSteps.filter(s => s.taskId === currentStep.taskId);
-  const stepLabels: Record<ProcessingStepKind, string> = { area: 'Obszar', project: 'Projekt', energy: 'Energia', context: 'Kontekst', date: 'Data' };
-  const stepTagLabels: Record<ProcessingStepKind, string> = { area: 'Obszar', project: 'Inbox', energy: 'Energia', context: 'Kontekst', date: 'Data' };
+  const stepLabels: Record<ProcessingStepKind, string> = { area: 'Area', project: 'Project', energy: 'Energia', context: 'Context', date: 'Data' };
+  const stepTagLabels: Record<ProcessingStepKind, string> = { area: 'Area', project: 'Inbox', energy: 'Energia', context: 'Context', date: 'Data' };
 
   const doneTaskCount = sessionTaskIds.filter(id => isTaskFullyProcessed(id, allSteps, completedSteps)).length;
   const progressPct = sessionTaskIds.length > 0 ? (doneTaskCount / sessionTaskIds.length) * 100 : 0;
@@ -737,7 +737,7 @@ export function ProcessingView({ tasks, projects, areas, lifters, contexts, onUp
         {/* Sidebar */}
         <div className="proc-sidebar">
           <div className="proc-sidebar-head">
-            <span className="proc-sidebar-label">Zadania w sesji</span>
+            <span className="proc-sidebar-label">Tasks w sesji</span>
             <span className="proc-sidebar-progress">
               <strong>{doneTaskCount}</strong> / {sessionTaskIds.length}
             </span>
@@ -809,9 +809,9 @@ export function ProcessingView({ tasks, projects, areas, lifters, contexts, onUp
               <button
                 className="proc-delete-btn"
                 onClick={handleDeleteTask}
-                title="Usuń zadanie"
+                title="Delete task"
               >
-                Usuń
+                Delete
               </button>
             </div>
           </div>
@@ -978,7 +978,7 @@ export function ProcessingView({ tasks, projects, areas, lifters, contexts, onUp
           <div className="proc-controls">
             {currentStepIndex > 0 && (
               <button className="proc-back-btn" onClick={() => goBack(allSteps, currentStepIndex)}>
-                ← Wstecz
+                ← Back
               </button>
             )}
           </div>
@@ -1003,7 +1003,7 @@ interface AreaStepPanelProps {
 function AreaStepPanel({ areas, pendingKey, onSelect, onConfirmKey, onSkip }: AreaStepPanelProps) {
   return (
     <div className="proc-option-step">
-      <div className="proc-step-hint">Wybierz obszar klawiszem lub klikiem · pomiń <kbd>Esc</kbd></div>
+      <div className="proc-step-hint">Choose an area with a key or click · skip <kbd>Esc</kbd></div>
       <div className="proc-options-grid">
         {areas.map((area, i) => {
           const key = AREA_KEYS[i] ?? '?';
@@ -1023,7 +1023,7 @@ function AreaStepPanel({ areas, pendingKey, onSelect, onConfirmKey, onSkip }: Ar
         })}
       </div>
       <button className="proc-skip-btn" onClick={onSkip}>
-        Pomiń <kbd>Esc</kbd>
+        Skip <kbd>Esc</kbd>
       </button>
     </div>
   );
@@ -1042,7 +1042,7 @@ function buildProjectGroups(projects: Project[], areas: Area[], lifters: Lifter[
     if (!group) {
       const area = areas.find(a => a.id === project.areaId);
       const lifter = project.lifterId ? lifters.find(l => l.id === project.lifterId) : null;
-      group = { areaId: project.areaId, areaName: area?.name ?? '(brak)', lifterId: project.lifterId, lifterName: lifter?.name ?? null, items: [] };
+      group = { areaId: project.areaId, areaName: area?.name ?? '(none)', lifterId: project.lifterId, lifterName: lifter?.name ?? null, items: [] };
       groups.push(group);
     }
     group.items.push({ project, flatIndex });
@@ -1133,11 +1133,11 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
     const areaLifters = lifters.filter(l => l.areaId === newProjAreaId);
     return (
       <div className="proc-project-step">
-        <div className="proc-step-hint">Nowy projekt</div>
+        <div className="proc-step-hint">New project</div>
         <div className="proc-form">
           <input
             className="proc-project-search"
-            placeholder="Nazwa projektu"
+            placeholder="Name projektu"
             value={newProjName}
             onChange={e => setNewProjName(e.target.value)}
             autoFocus
@@ -1147,7 +1147,7 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
             }}
           />
           <div className="proc-form-row">
-            <label className="proc-form-label">Obszar</label>
+            <label className="proc-form-label">Area</label>
             <select
               className="proc-form-select"
               value={newProjAreaId}
@@ -1164,7 +1164,7 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
                 value={newProjLifterId ?? ''}
                 onChange={e => setNewProjLifterId(e.target.value || null)}
               >
-                <option value="">(brak)</option>
+                <option value="">(none)</option>
                 {areaLifters.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
               </select>
             </div>
@@ -1173,7 +1173,7 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
             <div className="proc-form-row proc-form-row--new-lifter">
               <input
                 className="proc-form-input"
-                placeholder="Nazwa podobszaru"
+                placeholder="Name podobszaru"
                 value={newProjNewLifterName}
                 onChange={e => setNewProjNewLifterName(e.target.value)}
                 autoFocus
@@ -1197,17 +1197,17 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
                   setNewProjCreatingLifter(false);
                   setNewProjNewLifterName('');
                 }}
-              >Utwórz</button>
-              <button className="proc-skip-btn" onClick={() => { setNewProjCreatingLifter(false); setNewProjNewLifterName(''); }}>Anuluj</button>
+              >Create</button>
+              <button className="proc-skip-btn" onClick={() => { setNewProjCreatingLifter(false); setNewProjNewLifterName(''); }}>Cancel</button>
             </div>
           ) : (
-            <button className="proc-new-lifter-btn" onClick={() => setNewProjCreatingLifter(true)}>+ Nowy podobszar</button>
+            <button className="proc-new-lifter-btn" onClick={() => setNewProjCreatingLifter(true)}>+ New subarea</button>
           )}
           <div className="proc-form-actions">
             <button className="proc-form-confirm" onClick={submitNewProject} disabled={!newProjName.trim() || isSubmitting}>
-              Utwórz projekt
+              Create project
             </button>
-            <button className="proc-skip-btn" onClick={cancelForm}>Anuluj</button>
+            <button className="proc-skip-btn" onClick={cancelForm}>Cancel</button>
           </div>
         </div>
       </div>
@@ -1218,11 +1218,11 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
     const areaLifters = lifters.filter(l => l.areaId === convAreaId);
     return (
       <div className="proc-project-step">
-        <div className="proc-step-hint">Zamień zadanie w projekt</div>
+        <div className="proc-step-hint">Turn the task into a project</div>
         <div className="proc-form">
           <input
             className="proc-project-search"
-            placeholder="Nazwa projektu"
+            placeholder="Name projektu"
             value={convProjName}
             onChange={e => setConvProjName(e.target.value)}
             autoFocus
@@ -1231,7 +1231,7 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
             }}
           />
           <div className="proc-form-row">
-            <label className="proc-form-label">Obszar</label>
+            <label className="proc-form-label">Area</label>
             <select
               className="proc-form-select"
               value={convAreaId}
@@ -1248,7 +1248,7 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
                 value={convLifterId ?? ''}
                 onChange={e => setConvLifterId(e.target.value || null)}
               >
-                <option value="">(brak)</option>
+                <option value="">(none)</option>
                 {areaLifters.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
               </select>
             </div>
@@ -1257,7 +1257,7 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
             <div className="proc-form-row proc-form-row--new-lifter">
               <input
                 className="proc-form-input"
-                placeholder="Nazwa podobszaru"
+                placeholder="Name podobszaru"
                 value={convNewLifterName}
                 onChange={e => setConvNewLifterName(e.target.value)}
                 autoFocus
@@ -1281,19 +1281,19 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
                   setConvCreatingLifter(false);
                   setConvNewLifterName('');
                 }}
-              >Utwórz</button>
-              <button className="proc-skip-btn" onClick={() => { setConvCreatingLifter(false); setConvNewLifterName(''); }}>Anuluj</button>
+              >Create</button>
+              <button className="proc-skip-btn" onClick={() => { setConvCreatingLifter(false); setConvNewLifterName(''); }}>Cancel</button>
             </div>
           ) : (
-            <button className="proc-new-lifter-btn" onClick={() => setConvCreatingLifter(true)}>+ Nowy podobszar</button>
+            <button className="proc-new-lifter-btn" onClick={() => setConvCreatingLifter(true)}>+ New subarea</button>
           )}
           <div className="proc-form-row proc-form-row--col">
-            <label className="proc-form-label">Zadania projektu (jedno na linię)</label>
+            <label className="proc-form-label">Project tasks (one per line)</label>
             <textarea
               className="proc-form-textarea"
               value={convSubtasks}
               onChange={e => setConvSubtasks(e.target.value)}
-              placeholder={"Zamów materiały\nUmów hydraulika"}
+              placeholder={"Order materials\nBook a plumber"}
               rows={4}
               onKeyDown={e => {
                 if (e.key === 'Escape') { e.stopPropagation(); cancelForm(); }
@@ -1302,9 +1302,9 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
           </div>
           <div className="proc-form-actions">
             <button className="proc-form-confirm" onClick={submitConvert} disabled={!convProjName.trim() || isSubmitting}>
-              Zamień w projekt
+              Turn into a project
             </button>
-            <button className="proc-skip-btn" onClick={cancelForm}>Anuluj</button>
+            <button className="proc-skip-btn" onClick={cancelForm}>Cancel</button>
           </div>
         </div>
       </div>
@@ -1314,17 +1314,17 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
   // mode === 'list'
   return (
     <div className="proc-project-step">
-      <div className="proc-step-hint">Wybierz projekt <kbd>↵</kbd> lub pomiń <kbd>Esc</kbd></div>
+      <div className="proc-step-hint">Choose a project <kbd>↵</kbd> or skip <kbd>Esc</kbd></div>
       <input
         ref={inputRef}
         className="proc-project-search"
-        placeholder="Szukaj projektu…"
+        placeholder="Search projektu…"
         value={query}
         onChange={e => onQueryChange(e.target.value)}
       />
       <div className="proc-project-list" ref={listRef}>
         {groups.length === 0 && !showCreateOption && (
-          <div className="proc-project-empty">Brak projektów, wpisz inną frazę lub pomiń</div>
+          <div className="proc-project-empty">No projects, type another query or skip</div>
         )}
         {groups.map(group => (
           <div key={`${group.areaId}-${group.lifterId ?? ''}`} className="proc-project-group">
@@ -1349,16 +1349,16 @@ function ProjectStepPanel({ projects, areas, lifters, query, cursorIndex, inputR
             className="proc-project-create"
             onClick={() => openNewProject()}
           >
-            + Stwórz projekt: „{query}"
+            + Create project: "{query}"
           </div>
         )}
       </div>
       <div className="proc-project-bottom">
         <button className="proc-skip-btn" onClick={onSkip}>
-          Pomiń, zostaw w Inbox <kbd>Esc</kbd>
+          Skip, leave in Inbox <kbd>Esc</kbd>
         </button>
         <button className="proc-convert-btn" onClick={openConvert}>
-          Zamień w projekt
+          Turn into a project
         </button>
       </div>
     </div>
@@ -1382,7 +1382,7 @@ interface OptionStepPanelProps {
 function OptionStepPanel({ options, pendingKey, onSelect, onConfirm, onSkip }: OptionStepPanelProps) {
   return (
     <div className="proc-option-step">
-      <div className="proc-step-hint">Wybierz klawiszem lub klikiem, potwierdź <kbd>↵</kbd> · pomiń <kbd>Esc</kbd></div>
+      <div className="proc-step-hint">Choose with a key or click, confirm <kbd>↵</kbd> · skip <kbd>Esc</kbd></div>
       <div className="proc-options-grid">
         {options.map(opt => (
           <button
@@ -1404,7 +1404,7 @@ function OptionStepPanel({ options, pendingKey, onSelect, onConfirm, onSkip }: O
         ))}
       </div>
       <button className="proc-skip-btn" onClick={onSkip}>
-        Pomiń <kbd>Esc</kbd>
+        Skip <kbd>Esc</kbd>
       </button>
     </div>
   );
@@ -1425,7 +1425,7 @@ interface EnergyStepPanelProps {
 function EnergyStepPanel({ options, pendingKey, onSelect, onConfirmKey, onSkip }: EnergyStepPanelProps) {
   return (
     <div className="proc-option-step">
-      <div className="proc-step-hint">Kliknij lub wybierz <kbd>1</kbd>–<kbd>3</kbd>, potwierdź <kbd>↵</kbd> · pomiń <kbd>Esc</kbd></div>
+      <div className="proc-step-hint">Click or choose <kbd>1</kbd>–<kbd>3</kbd>, confirm <kbd>↵</kbd> · skip <kbd>Esc</kbd></div>
       <div className="proc-options-grid proc-energy-grid">
         {options.map(opt => {
           const isHighlighted = pendingKey === opt.key;
@@ -1445,7 +1445,7 @@ function EnergyStepPanel({ options, pendingKey, onSelect, onConfirmKey, onSkip }
         })}
       </div>
       <button className="proc-skip-btn" onClick={onSkip}>
-        Pomiń <kbd>Esc</kbd>
+        Skip <kbd>Esc</kbd>
       </button>
     </div>
   );
@@ -1470,7 +1470,7 @@ interface DateStepPanelProps {
   onParserTextChange: (text: string) => void;
 }
 
-const NO_HINT_LABELS = new Set(['Dziś', 'Jutro', 'Weekend', 'Następny tydzień']);
+const NO_HINT_LABELS = new Set(['Today', 'Tomorrow', 'Weekend', 'Next week']);
 
 function DateStepPanel({ options, pendingKey, today, onSelect, onConfirm, onConfirmCustomDate, onSkip, showParser, parserText, onOpenParser, onParserTextChange }: DateStepPanelProps) {
   const parserRef = useRef<HTMLInputElement>(null);
@@ -1482,7 +1482,7 @@ function DateStepPanel({ options, pendingKey, today, onSelect, onConfirm, onConf
 
   return (
     <div className="proc-option-step proc-date-step">
-      <div className="proc-step-hint">Wybierz klawiszem lub klikiem, potwierdź <kbd>↵</kbd> · pomiń <kbd>Esc</kbd></div>
+      <div className="proc-step-hint">Choose with a key or click, confirm <kbd>↵</kbd> · skip <kbd>Esc</kbd></div>
       <div className="proc-options-grid">
         {options.map(opt => {
           if (opt.isCustom) {
@@ -1540,7 +1540,7 @@ function DateStepPanel({ options, pendingKey, today, onSelect, onConfirm, onConf
         })}
       </div>
       <button className="proc-skip-btn" onClick={onSkip}>
-        Pomiń <kbd>Esc</kbd>
+        Skip <kbd>Esc</kbd>
       </button>
     </div>
   );

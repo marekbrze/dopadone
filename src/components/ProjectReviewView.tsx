@@ -201,7 +201,7 @@ export function ProjectReviewView({
     const item = lifterQueue[lifterIndex];
     const entry: LifterStats = {
       lifterId: item?.lifterId ?? null,
-      name: item?.name ?? '(brak)',
+      name: item?.name ?? '(none)',
       ...lifterStatsEntry,
       elapsedMs: lifterElapsedMs,
     };
@@ -468,8 +468,8 @@ export function ProjectReviewView({
       <div className="processing-view">
         <div className="proc-done">
           <div className="proc-done-icon">✓</div>
-          <div className="proc-done-title">Brak aktywnych projektów w tym obszarze</div>
-          <button className="proc-start-btn" onClick={onClose}>Zamknij</button>
+          <div className="proc-done-title">No active projects in this area</div>
+          <button className="proc-start-btn" onClick={onClose}>Close</button>
         </div>
       </div>
     );
@@ -482,10 +482,10 @@ export function ProjectReviewView({
     return (
       <div className="processing-view">
         <div className="proc-summary">
-          <div className="proc-summary-title">Przegląd: {area?.name ?? ''}</div>
+          <div className="proc-summary-title">Review: {area?.name ?? ''}</div>
           <div className="pr-lifter-header">
-            <span className="pr-lifter-name">{currentLifterItem?.name ?? '(brak)'}</span>
-            <span className="pr-lifter-count">{lifterProjectsCount} {lifterProjectsCount === 1 ? 'projekt' : 'projektów'}</span>
+            <span className="pr-lifter-name">{currentLifterItem?.name ?? '(none)'}</span>
+            <span className="pr-lifter-count">{lifterProjectsCount} {lifterProjectsCount === 1 ? 'project' : 'projects'}</span>
           </div>
           <div className="pr-project-list">
             <ProjectTree
@@ -509,8 +509,8 @@ export function ProjectReviewView({
             <input
               ref={quickAddProjectRef}
               type="text"
-              placeholder="Dodaj projekt… (a)"
-              aria-label="Dodaj projekt do podobszaru"
+              placeholder="Add a project… (a)"
+              aria-label="Add a project to the subarea"
               value={quickAddProjectName}
               onChange={e => setQuickAddProjectName(e.target.value)}
               onKeyDown={e => {
@@ -526,10 +526,10 @@ export function ProjectReviewView({
               Start <kbd>↵</kbd>
             </button>
             <button className="proc-skip-btn" onClick={handleSkipCurrentLifter}>
-              Pomiń <kbd>s</kbd>
+              Skip <kbd>s</kbd>
             </button>
             <button className="proc-skip-btn" onClick={onClose}>
-              Anuluj <kbd>Esc</kbd>
+              Cancel <kbd>Esc</kbd>
             </button>
           </div>
         </div>
@@ -546,36 +546,36 @@ export function ProjectReviewView({
       <div className="processing-view">
         <div className="pr-transition">
           <div className="pr-transition-icon">✓</div>
-          <div className="pr-transition-title">Podobszar zakończony</div>
+          <div className="pr-transition-title">Subarea completed</div>
           {lastStat && (
             <div className="pr-transition-stats">
               <div className="pr-transition-name">{lastStat.name}</div>
               <div className="pr-transition-row">
                 <span>{lastStat.processed} przetworzonych</span>
                 <span>{lastStat.archived} zarchiwizowanych</span>
-                <span>{lastStat.tasksMarkedDone} zadań done</span>
+                <span>{lastStat.tasksMarkedDone} tasks done</span>
               </div>
               <div className="pr-transition-time">Czas: {formatElapsed(lastStat.elapsedMs)}</div>
             </div>
           )}
           {nextItem && (
             <div className="pr-transition-next">
-              <span>Następny: <strong>{nextItem.name}</strong></span>
+              <span>Next: <strong>{nextItem.name}</strong></span>
             </div>
           )}
           <div className="pr-transition-actions">
             {nextItem && (
               <>
                 <button className="proc-start-btn" onClick={handleNextLifter}>
-                  Dalej <kbd>↵</kbd>
+                  Next <kbd>↵</kbd>
                 </button>
                 <button className="proc-skip-btn" onClick={handleSkipLifter}>
-                  Pomiń <kbd>s</kbd>
+                  Skip <kbd>s</kbd>
                 </button>
               </>
             )}
             <button className="pr-action-btn back-btn" onClick={onClose}>
-              Zamknij <kbd>Esc</kbd>
+              Close <kbd>Esc</kbd>
             </button>
           </div>
         </div>
@@ -600,18 +600,18 @@ export function ProjectReviewView({
       <div className="processing-view">
         <div className="proc-done">
           <div className="proc-done-icon">✓</div>
-          <div className="proc-done-title">Przegląd zakończony</div>
+          <div className="proc-done-title">Review completed</div>
           <div className="pr-lifter-stats">
             {lifterStats.map((s, i) => (
               <div key={i} className={`pr-lifter-stat-row${s.skipped ? ' skipped' : ''}`}>
                 <div className="pr-lifter-stat-name">
                   {s.name}
-                  {s.skipped && <span className="pr-skipped-badge">pominięty</span>}
+                  {s.skipped && <span className="pr-skipped-badge">skipped</span>}
                 </div>
                 <div className="pr-lifter-stat-details">
                   <span>{s.processed} przetworzonych</span>
                   <span>{s.archived} zarchiwizowanych</span>
-                  <span>{s.tasksMarkedDone} zadań done</span>
+                  <span>{s.tasksMarkedDone} tasks done</span>
                   {!s.skipped && <span className="pr-lifter-stat-time">{formatElapsed(s.elapsedMs)}</span>}
                 </div>
               </div>
@@ -629,19 +629,19 @@ export function ProjectReviewView({
               </div>
               <div className="proc-stat-card">
                 <div className="proc-stat-number">{totals.tasksMarkedDone}</div>
-                <div className="proc-stat-label">Zadania done</div>
+                <div className="proc-stat-label">Tasks done</div>
               </div>
               <div className="proc-stat-card">
                 <div className="proc-stat-number">{totals.tasksAdded}</div>
-                <div className="proc-stat-label">Dodane zadania</div>
+                <div className="proc-stat-label">Added tasks</div>
               </div>
             </div>
             <div className="pr-total-time">
-              Łączny czas: <strong>{formatElapsed(totalElapsedMs)}</strong>
+              Total time: <strong>{formatElapsed(totalElapsedMs)}</strong>
             </div>
           </div>
           <button className="proc-start-btn" onClick={onClose}>
-            Zamknij <kbd>Esc</kbd>
+            Close <kbd>Esc</kbd>
           </button>
         </div>
       </div>
@@ -669,9 +669,9 @@ export function ProjectReviewView({
           <div className="pr-progress-info">
             {currentIndex + 1} / {activeProjectIds.length}
           </div>
-          <button className="pr-close-btn" onClick={onClose} aria-label="Zamknij przegląd">✕</button>
+          <button className="pr-close-btn" onClick={onClose} aria-label="Close review">✕</button>
         </div>
-        <div className="proc-progress-bar" role="progressbar" aria-valuenow={currentIndex + 1} aria-valuemin={1} aria-valuemax={activeProjectIds.length} aria-label={`Postęp: ${currentIndex + 1} z ${activeProjectIds.length}`}>
+        <div className="proc-progress-bar" role="progressbar" aria-valuenow={currentIndex + 1} aria-valuemin={1} aria-valuemax={activeProjectIds.length} aria-label={`Progress: ${currentIndex + 1} of ${activeProjectIds.length}`}>
           <div className="proc-progress-fill" style={{ width: `${progressPct}%` }} />
         </div>
 
@@ -679,7 +679,7 @@ export function ProjectReviewView({
 
         {allDone && (
           <div className="pr-all-done-hint" role="status">
-            Wszystkie zadania zrobione, rozważ archiwizację <kbd>e</kbd>
+            All tasks done, consider archiving <kbd>e</kbd>
           </div>
         )}
 
@@ -687,7 +687,7 @@ export function ProjectReviewView({
 
         <div className="pr-task-list" ref={taskListRef}>
           {projectTasks.length === 0 && (
-            <div className="pr-empty-tasks">Brak zadań</div>
+            <div className="pr-empty-tasks">No tasks</div>
           )}
           {projectTasks.map((task, i) => (
             <div
@@ -716,8 +716,8 @@ export function ProjectReviewView({
           <input
             ref={quickAddRef}
             type="text"
-            placeholder="Dodaj zadanie… (a)"
-            aria-label="Dodaj zadanie do projektu"
+            placeholder="Add a task… (a)"
+            aria-label="Add a task to the project"
             value={quickAddName}
             onChange={e => setQuickAddName(e.target.value)}
             onKeyDown={e => {
@@ -730,10 +730,10 @@ export function ProjectReviewView({
         </div>
 
         {confirmDelete && (
-          <div className="pr-confirm-inline" role="alertdialog" aria-label="Potwierdzenie usunięcia projektu">
-            <span>Usunąć projekt i wszystkie zadania?</span>
-            <button className="pr-confirm-yes" onClick={handleDeleteCurrent}>Usuń <kbd>↵</kbd></button>
-            <button className="pr-confirm-no" ref={confirmCancelRef} onClick={() => setConfirmDelete(null)}>Anuluj <kbd>Esc</kbd></button>
+          <div className="pr-confirm-inline" role="alertdialog" aria-label="Confirm project deletion">
+            <span>Delete the project and all its tasks?</span>
+            <button className="pr-confirm-yes" onClick={handleDeleteCurrent}>Delete <kbd>↵</kbd></button>
+            <button className="pr-confirm-no" ref={confirmCancelRef} onClick={() => setConfirmDelete(null)}>Cancel <kbd>Esc</kbd></button>
           </div>
         )}
 
@@ -745,11 +745,11 @@ export function ProjectReviewView({
           >
             📦 Archiwizuj <kbd>e</kbd>
           </button>
-          <button className="pr-action-btn skip-btn" onClick={handleSkip} title="Odłóż / następny (→)">
-            Odłóż <kbd>→</kbd>
+          <button className="pr-action-btn skip-btn" onClick={handleSkip} title="Defer / next (→)">
+            Defer <kbd>→</kbd>
           </button>
-          <button className="pr-action-btn delete-btn" onClick={() => setConfirmDelete(currentProjectId)} title="Usuń (d)">
-            🗑 Usuń <kbd>d</kbd>
+          <button className="pr-action-btn delete-btn" onClick={() => setConfirmDelete(currentProjectId)} title="Delete (d)">
+            🗑 Delete <kbd>d</kbd>
           </button>
           {currentIndex > 0 && (
             <button className="pr-action-btn back-btn" onClick={goBackProject} title="Poprzedni (←)">

@@ -16,7 +16,7 @@ export function UpdateBanner() {
       fontFamily: "'IBM Plex Sans', Helvetica Neue, Arial, sans-serif",
       fontSize: '13px',
     }}>
-      <span>Dostępna jest nowa wersja aplikacji.</span>
+      <span>A new version of the app is available.</span>
       <button
         onClick={() => window.location.reload()}
         style={{
@@ -31,7 +31,7 @@ export function UpdateBanner() {
           cursor: 'pointer',
         }}
       >
-        Odśwież
+        Refresh
       </button>
     </div>
   );

@@ -44,11 +44,11 @@ export function ItemDetailPanel({ title, name, onRename, onDelete, onClose }: Pr
     >
       <div className="detail-header">
         <span className="detail-title" id="item-detail-title">{title}</span>
-        <button className="close-btn" onClick={onClose} aria-label="Zamknij">✕</button>
+        <button className="close-btn" onClick={onClose} aria-label="Close">✕</button>
       </div>
       <div className="task-detail-body">
         <div className="detail-field">
-          <label>Nazwa</label>
+          <label>Name</label>
           <input
             className="detail-name-input"
             value={localName}
@@ -61,7 +61,7 @@ export function ItemDetailPanel({ title, name, onRename, onDelete, onClose }: Pr
             autoFocus
           />
         </div>
-        <button className="delete-task-btn" onClick={onDelete}>Usuń {title.toLowerCase()}</button>
+        <button className="delete-task-btn" onClick={onDelete}>Delete {title.toLowerCase()}</button>
       </div>
     </div>
   );

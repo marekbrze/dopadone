@@ -4,9 +4,9 @@ import type { Area, Effort, Lifter, Project, Context, WorkBlock, BlockTemplate }
 import { EventForm, type EventFormData } from './EventForm';
 
 const ENERGY_LEVELS: { value: Effort; label: string; color: string }[] = [
-  { value: 'low',    label: 'Niski',   color: '#5a7a5e' },
-  { value: 'medium', label: 'Średni',  color: '#a07830' },
-  { value: 'high',   label: 'Wysoki',  color: '#a33a2a' },
+  { value: 'low',    label: 'Low',   color: '#5a7a5e' },
+  { value: 'medium', label: 'Medium',  color: '#a07830' },
+  { value: 'high',   label: 'High',  color: '#a33a2a' },
 ];
 
 function formatTime(minutes: number): string {
@@ -134,20 +134,20 @@ export function CreateSlotModal({
         style={{ maxWidth: 420, maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}
       >
         <div className="modal-header">
-          <h2>Nowy slot</h2>
-          <button className="modal-close" onClick={onClose} aria-label="Zamknij">✕</button>
+          <h2>New slot</h2>
+          <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
         </div>
 
         {tab === 'block' && (
           <div className="modal-body" style={{ paddingBottom: 0 }}>
             <div className="form-group">
-              <label>Tytuł</label>
+              <label>Title</label>
               <input
                 ref={titleRef}
                 type="text"
                 value={title}
                 onChange={e => setTitle(e.target.value)}
-                placeholder="np. Praca głęboka"
+                placeholder="e.g. Deep work"
                 required
               />
             </div>
@@ -211,7 +211,7 @@ export function CreateSlotModal({
 
             {blockType === 'auto' && blockTemplates.length > 0 && (
               <div className="form-group template-picker-row">
-                <label>Szablon</label>
+                <label>Template</label>
                 <div className="template-picker-controls">
                   <select
                     className="template-picker-select"
@@ -222,7 +222,7 @@ export function CreateSlotModal({
                       else { setSelectedTemplateId(null); }
                     }}
                   >
-                    <option value="">Wybierz szablon…</option>
+                    <option value="">Choose a template…</option>
                     {blockTemplates.map(t => (
                       <option key={t.id} value={t.id}>{t.name}</option>
                     ))}
@@ -232,7 +232,7 @@ export function CreateSlotModal({
                       type="button"
                       className="template-clear-btn"
                       onClick={() => setSelectedTemplateId(null)}
-                      title="Wyczyść wybór szablonu"
+                      title="Clear template selection"
                     >×</button>
                   )}
                 </div>
@@ -241,11 +241,11 @@ export function CreateSlotModal({
 
             {blockType === 'auto' && (
               <details className="form-group agenda-filters-details">
-                <summary>Filtry</summary>
+                <summary>Filters</summary>
 
                 {areas.length > 0 && (
                   <div className="agenda-filter-section">
-                    <span className="agenda-filter-label">Obszary</span>
+                    <span className="agenda-filter-label">Areas</span>
                     <div className="agenda-filter-checkboxes">
                       {areas.map(a => {
                         const active = areaIds.includes(a.id);
@@ -287,7 +287,7 @@ export function CreateSlotModal({
 
                 {filteredBlockProjects.length > 0 && (
                   <div className="agenda-filter-section">
-                    <span className="agenda-filter-label">Projekty</span>
+                    <span className="agenda-filter-label">Projects</span>
                     <div className="agenda-filter-checkboxes">
                       {filteredBlockProjects.map(p => (
                         <button
@@ -305,7 +305,7 @@ export function CreateSlotModal({
 
                 {contexts.length > 0 && (
                   <div className="agenda-filter-section">
-                    <span className="agenda-filter-label">Konteksty</span>
+                    <span className="agenda-filter-label">Contexts</span>
                     <div className="agenda-filter-checkboxes">
                       {contexts.map(c => (
                         <button
@@ -344,7 +344,7 @@ export function CreateSlotModal({
             )}
 
             <div className="modal-footer">
-              <button type="submit" className="btn-primary">Dodaj</button>
+              <button type="submit" className="btn-primary">Add</button>
             </div>
           </form>
         )}

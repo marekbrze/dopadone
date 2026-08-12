@@ -46,7 +46,7 @@ export function EventProjectPicker({ projects, selectedProjectId, onChange }: Pr
         <div className="event-project-picker-dropdown">
           <input
             className="event-project-search-input"
-            placeholder="Szukaj projektu…"
+            placeholder="Search projektu…"
             value={search}
             onChange={e => setSearch(e.target.value)}
             autoFocus

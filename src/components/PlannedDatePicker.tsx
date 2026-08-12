@@ -73,7 +73,7 @@ export function PlannedDatePicker({ date, isNext, onChange, today }: Props) {
 
   const regularOptions = dateOptions.filter(o => !o.isCustom && !o.isNext);
 
-  const NO_HINT_LABELS = new Set(['Dziś', 'Jutro', 'Weekend', 'Następny tydzień']);
+  const NO_HINT_LABELS = new Set(['Today', 'Tomorrow', 'Weekend', 'Next week']);
 
   return (
     <div className="pdp-root" onClick={e => e.stopPropagation()}>
@@ -81,13 +81,13 @@ export function PlannedDatePicker({ date, isNext, onChange, today }: Props) {
         ref={btnRef}
         className={`pdp-chip${isNext ? ' is-next' : hasDate ? ' has-date' : ''}${isOverdue ? ' overdue' : ''}`}
         onClick={handleOpen}
-        title={isNext ? 'Następne / Dowolnie' : hasDate ? `Zaplanowane: ${date}` : 'Ustaw datę planowania'}
+        title={isNext ? 'Next / Any' : hasDate ? `Scheduled: ${date}` : 'Set a planning date'}
       >
         {isNext
-          ? <span className="pdp-next-label">następne</span>
+          ? <span className="pdp-next-label">next</span>
           : hasDate
             ? formatPlannedDate(date!, today)
-            : <span className="pdp-no-date">Brak daty</span>
+            : <span className="pdp-no-date">None daty</span>
         }
       </button>
 
@@ -142,14 +142,14 @@ export function PlannedDatePicker({ date, isNext, onChange, today }: Props) {
             className={`pdp-option pdp-option-next${isNext ? ' active' : ''}`}
             onClick={() => pick(null, true)}
           >
-            Następne / Dowolnie
+            Next / Any
           </button>
           {(hasDate || isNext) && (
             <button
               className="pdp-option pdp-option-remove"
               onClick={() => pick(null, false)}
             >
-              {isNext ? 'Usuń "następne"' : 'Usuń datę'}
+              {isNext ? 'Clear "next"' : 'Clear date'}
             </button>
           )}
         </div>,

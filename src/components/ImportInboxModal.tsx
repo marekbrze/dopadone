@@ -15,9 +15,9 @@ function parseLines(raw: string): string[] {
 }
 
 function taskLabel(count: number): string {
-  if (count === 1) return '1 zadanie';
-  if (count < 5) return `${count} zadania`;
-  return `${count} zadań`;
+  if (count === 1) return '1 task';
+  if (count < 5) return `${count} tasks`;
+  return `${count} ${count === 1 ? 'task' : 'tasks'}`;
 }
 
 export function ImportInboxModal({ onImport, onClose }: Props) {
@@ -71,13 +71,13 @@ export function ImportInboxModal({ onImport, onClose }: Props) {
         className="import-inbox-modal"
         role="dialog"
         aria-modal="true"
-        aria-label="Importuj zadania do Inbox"
+        aria-label="Import tasks to Inbox"
         onClick={e => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
         <div className="modal-header">
-          <h2>Importuj do Inbox</h2>
-          <button className="modal-close" onClick={onClose} aria-label="Zamknij">✕</button>
+          <h2>Import do Inbox</h2>
+          <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
         </div>
 
         {step === 'paste' ? (
@@ -86,20 +86,20 @@ export function ImportInboxModal({ onImport, onClose }: Props) {
               <textarea
                 ref={textareaRef}
                 className="import-inbox-textarea"
-                placeholder="Wklej listę zadań..."
+                placeholder="Paste a task list..."
                 value={raw}
                 onChange={e => setRaw(e.target.value)}
                 rows={8}
               />
             </div>
             <div className="modal-footer">
-              <button className="modal-actions-cancel" onClick={onClose}>Anuluj</button>
+              <button className="modal-actions-cancel" onClick={onClose}>Cancel</button>
               <button
                 className="modal-actions-primary"
                 disabled={parsed.length === 0}
                 onClick={handlePreview}
               >
-                Podgląd
+                Preview
               </button>
             </div>
           </>
@@ -121,14 +121,14 @@ export function ImportInboxModal({ onImport, onClose }: Props) {
               </div>
             </div>
             <div className="modal-footer">
-              <button className="modal-actions-cancel" onClick={() => setStep('paste')}>Wstecz</button>
+              <button className="modal-actions-cancel" onClick={() => setStep('paste')}>Back</button>
               <button
                 ref={confirmBtnRef}
                 className="modal-actions-primary"
                 disabled={selected === 0}
                 onClick={handleConfirm}
               >
-                Dodaj {taskLabel(selected)}
+                Add {taskLabel(selected)}
               </button>
             </div>
           </>

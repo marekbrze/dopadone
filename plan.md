@@ -1,36 +1,36 @@
 # Plan: Mobile Accessibility + Responsive Design
 
-## Podsumowanie
+## Summary
 
-Dostosowanie aplikacji do zasad dostępności (a11y) i responsywnego designu z układem typu pionowy accordion na mobile.
-
----
-
-## Pliki do zmiany
-
-| Plik | Status | Opis |
-|------|--------|------|
-| `src/App.tsx` | Zmiana | Stan accordion, atrybuty ARIA |
-| `src/App.css` | Zmiana | Media queries, style accordion i overlay |
-| `src/components/TaskDetailPanel.tsx` | Zmiana | Obsługa mobile overlay (opcjonalnie) |
+Adapting the app to accessibility (a11y) principles and responsive design with a vertical-accordion layout on mobile.
 
 ---
 
-## Parametry
+## Files to change
+
+| File | Status | Description |
+|------|--------|-------------|
+| `src/App.tsx` | Change | Accordion state, ARIA attributes |
+| `src/App.css` | Change | Media queries, accordion and overlay styles |
+| `src/components/TaskDetailPanel.tsx` | Change | Mobile overlay handling (optional) |
+
+---
+
+## Parameters
 
 - **Breakpoint:** 768px (md)
-- **Default na mobile:** Pierwsza kolumna (Podobszary) rozwinięta
-- **Panel szczegółów:** Pełnoekranowy overlay na mobile
+- **Default on mobile:** First column (Subareas) expanded
+- **Detail panel:** Full-screen overlay on mobile
 
 ---
 
-## CZĘŚĆ 1: Stan i logika accordion (App.tsx)
+## PART 1: Accordion state and logic (App.tsx)
 
-### 1.1 Nowy stan
+### 1.1 New state
 
 ```tsx
 const [expandedColumns, setExpandedColumns] = useState<Set<string>>(
-  new Set(['lifters']) // domyślnie pierwsza kolumna rozwinięta
+  new Set(['lifters']) // first column expanded by default
 );
 
 const toggleColumn = (id: string) => {
@@ -42,7 +42,7 @@ const toggleColumn = (id: string) => {
 };
 ```
 
-### 1.2 Struktura kolumn z ARIA
+### 1.2 Column structure with ARIA
 
 ```tsx
 <section 
@@ -63,7 +63,7 @@ const toggleColumn = (id: string) => {
       }
     }}
   >
-    <h2>Podobszary</h2>
+    <h2>Subareas</h2>
     <button onClick={e => { e.stopPropagation(); setModal('lifter'); }}>+</button>
   </div>
   <div 
@@ -77,17 +77,17 @@ const toggleColumn = (id: string) => {
 </section>
 ```
 
-### 1.3 ID kolumn
+### 1.3 Column IDs
 
-| Kolumna | ID |
+| Column | ID |
 |---------|-----|
-| Podobszary | `lifters` |
-| Projekty | `projects` |
-| Zadania | `tasks` |
+| Subareas | `lifters` |
+| Projects | `projects` |
+| Tasks | `tasks` |
 
 ---
 
-## CZĘŚĆ 2: CSS - Media queries (App.css)
+## PART 2: CSS - Media queries (App.css)
 
 ### 2.1 Mobile accordion (<768px)
 
@@ -104,14 +104,14 @@ const toggleColumn = (id: string) => {
     border-bottom: 1px solid var(--border-light);
   }
 
-  /* Klikalny nagłówek */
+  /* Clickable header */
   .column-header {
     cursor: pointer;
     user-select: none;
     position: relative;
   }
 
-  /* Strzałka rozwijania */
+  /* Expand arrow */
   .column-header::after {
     content: '▾';
     margin-left: auto;
@@ -125,27 +125,27 @@ const toggleColumn = (id: string) => {
     transform: rotate(180deg);
   }
 
-  /* Przycisk + nad ::after */
+  /* + button above ::after */
   .column-header button {
     position: relative;
     z-index: 1;
   }
 
-  /* Zwinięte body */
+  /* Collapsed body */
   .column-body {
     display: none;
     max-height: 0;
     overflow: hidden;
   }
 
-  /* Rozwinięte body */
+  /* Expanded body */
   .column.expanded .column-body {
     display: block;
     max-height: 50vh;
     overflow-y: auto;
   }
 
-  /* Header na mobile */
+  /* Header on mobile */
   .app-header {
     padding: 0 12px;
     height: 48px;
@@ -161,7 +161,7 @@ const toggleColumn = (id: string) => {
     font-size: 12px;
   }
 
-  /* Settings button - tylko ikona */
+  /* Settings button - icon only */
   .settings-btn {
     padding: 5px 8px;
     font-size: 0;
@@ -171,7 +171,7 @@ const toggleColumn = (id: string) => {
     font-size: 14px;
   }
 
-  /* Panel detail - overlay */
+  /* Detail panel - overlay */
   .task-detail-panel {
     position: fixed;
     inset: 0;
@@ -194,7 +194,7 @@ const toggleColumn = (id: string) => {
     z-index: 1;
   }
 
-  /* ItemDetailPanel też jako overlay */
+  /* ItemDetailPanel also as overlay */
   .item-detail-panel {
     position: fixed;
     inset: 0;
@@ -206,7 +206,7 @@ const toggleColumn = (id: string) => {
 }
 ```
 
-### 2.2 Desktop (>=768px) - obecne style
+### 2.2 Desktop (>=768px) - current styles
 
 ```css
 @media (min-width: 768px) {
@@ -220,22 +220,22 @@ const toggleColumn = (id: string) => {
     grid-template-columns: 1fr 1fr 1fr 300px;
   }
 
-  /* ... reszta obecnych stylów */
+  /* ... rest of current styles */
 }
 ```
 
 ---
 
-## CZĘŚĆ 3: Panel szczegółów jako overlay
+## PART 3: Detail panel as overlay
 
 ### 3.1 TaskDetailPanel
 
-Na mobile panel zasłania cały ekran:
+On mobile the panel covers the whole screen:
 - `position: fixed; inset: 0; z-index: 100`
-- Animacja wejścia: `slideIn` (z prawej)
-- Sticky header z przyciskiem zamknij
+- Enter animation: `slideIn` (from the right)
+- Sticky header with a close button
 
-### 3.2 ARIA dla overlay
+### 3.2 ARIA for the overlay
 
 ```tsx
 <div
@@ -250,60 +250,60 @@ Na mobile panel zasłania cały ekran:
 
 ### 3.3 ItemDetailPanel
 
-Analogicznie - overlay na mobile dla edycji podobszarów/projektów.
+Likewise - an overlay on mobile for editing subareas/projects.
 
 ---
 
-## CZĘŚĆ 4: Accessibility checklist
+## PART 4: Accessibility checklist
 
-### Nagłówki kolumn
-- [x] `aria-expanded="true/false"` na `.column-header`
-- [x] `aria-controls="column-body-{id}"` wskazujące na ID body
-- [x] `role="button"` na nagłówkach (nie są `<button>`)
-- [x] `tabIndex={0}` dla focusu klawiaturowego
-- [x] `onKeyDown` - Enter i Space przełączają stan
+### Column headers
+- [x] `aria-expanded="true/false"` on `.column-header`
+- [x] `aria-controls="column-body-{id}"` pointing to the body ID
+- [x] `role="button"` on headers (they aren't `<button>`)
+- [x] `tabIndex={0}` for keyboard focus
+- [x] `onKeyDown` - Enter and Space toggle the state
 
-### Body kolumn
-- [x] `role="region"` na `.column-body`
-- [x] Unikalne `id` dla powiązania z `aria-controls`
-- [x] `aria-labelledby` wskazujące na nagłówek
+### Column bodies
+- [x] `role="region"` on `.column-body`
+- [x] Unique `id` to link with `aria-controls`
+- [x] `aria-labelledby` pointing to the header
 
-### Panel overlay
-- [x] `role="dialog"` na panelu
-- [x] `aria-modal="true"` - blokuje interakcję z tłem
-- [x] `aria-labelledby` - tytuł panelu
-- [x] Focus trap (opcjonalnie - React nie ma natywnego)
-- [x] Escape zamyka panel
+### Overlay panel
+- [x] `role="dialog"` on the panel
+- [x] `aria-modal="true"` - blocks interaction with the background
+- [x] `aria-labelledby` - the panel title
+- [x] Focus trap (optional - React has no native one)
+- [x] Escape closes the panel
 
-### Ogólne
-- [x] Widoczny focus indicator (outline)
-- [x] Dotykowe cele min. 44x44px
-- [x] Kontrast kolorów spełnia WCAG AA (już OK w obecnych stylach)
+### General
+- [x] Visible focus indicator (outline)
+- [x] Touch targets min. 44x44px
+- [x] Color contrast meets WCAG AA (already OK in current styles)
 
 ---
 
-## CZĘŚĆ 5: Dostosowanie headera na mobile
+## PART 5: Header adjustments on mobile
 
-| Element | Zmiana |
+| Element | Change |
 |---------|--------|
 | `.app-header` | padding: 0 12px, height: 48px |
 | `.logo` | font-size: 12px |
-| `.area-tabs` | overflow-x: auto (dotykowy scroll) |
+| `.area-tabs` | overflow-x: auto (touch scroll) |
 | `.area-tab` | padding: 14px 12px 12px, font-size: 12px |
-| `.settings-btn` | tylko ikona ⚙, tekst ukryty |
+| `.settings-btn` | icon ⚙ only, text hidden |
 
 ---
 
-## Kolejność implementacji
+## Implementation order
 
-1. **`src/App.css`** - media queries dla accordion i overlay
-2. **`src/App.tsx`** - stan `expandedColumns`, `toggleColumn`, ARIA na nagłówkach
-3. **Testy ręczne** - mobile view w DevTools
-4. **Opcjonalnie: ItemDetailPanel** - overlay na mobile
-5. **Testy accessibility** - klawiatura, screen reader
+1. **`src/App.css`** - media queries for accordion and overlay
+2. **`src/App.tsx`** - `expandedColumns` state, `toggleColumn`, ARIA on headers
+3. **Manual tests** - mobile view in DevTools
+4. **Optional: ItemDetailPanel** - overlay on mobile
+5. **Accessibility tests** - keyboard, screen reader
 
 ---
 
-## Szacowany czas
+## Estimated time
 
-2-3 godziny pracy
+2-3 hours of work

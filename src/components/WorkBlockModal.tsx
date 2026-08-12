@@ -2,9 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import type { Area, Effort, Lifter, Project, Context, WorkBlock, BlockTemplate } from '../types';
 
 const ENERGY_LEVELS: { value: Effort; label: string; color: string }[] = [
-  { value: 'low',    label: 'Niski',   color: '#5a7a5e' },
-  { value: 'medium', label: 'Średni',  color: '#a07830' },
-  { value: 'high',   label: 'Wysoki',  color: '#a33a2a' },
+  { value: 'low',    label: 'Low',   color: '#5a7a5e' },
+  { value: 'medium', label: 'Medium',  color: '#a07830' },
+  { value: 'high',   label: 'High',  color: '#a33a2a' },
 ];
 
 function formatTime(minutes: number): string {
@@ -121,18 +121,18 @@ export function WorkBlockModal({
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" style={{ maxWidth: 420, maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
         <div className="modal-header">
-          <h2>{isEdit ? 'Edytuj blok' : 'Nowy blok'}</h2>
-          <button className="modal-close" onClick={onClose} aria-label="Zamknij">✕</button>
+          <h2>{isEdit ? 'Edit block' : 'New block'}</h2>
+          <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
         </div>
         <form onSubmit={handleSubmit} className="modal-body">
           <div className="form-group">
-            <label>Tytuł</label>
+            <label>Title</label>
             <input
               ref={titleRef}
               type="text"
               value={title}
               onChange={e => setTitle(e.target.value)}
-              placeholder="np. Praca głęboka"
+              placeholder="e.g. Deep work"
               required
             />
           </div>
@@ -181,27 +181,27 @@ export function WorkBlockModal({
 
           {blockType === 'auto' && (
             <div className="form-group">
-              <label>Pokazuj zadania</label>
+              <label>Show tasks</label>
               <div className="agenda-block-type-toggle">
                 <button
                   type="button"
                   className={`agenda-block-type-btn${!showOnlyDue ? ' active' : ''}`}
                   aria-pressed={!showOnlyDue}
                   onClick={() => setShowOnlyDue(false)}
-                >Wszystkie daty</button>
+                >All daty</button>
                 <button
                   type="button"
                   className={`agenda-block-type-btn${showOnlyDue ? ' active' : ''}`}
                   aria-pressed={showOnlyDue}
                   onClick={() => setShowOnlyDue(true)}
-                >Zaległe do dnia bloku</button>
+                >Overdue up to the block day</button>
               </div>
             </div>
           )}
 
           {blockType === 'auto' && blockTemplates.length > 0 && (
             <div className="form-group template-picker-row">
-              <label>Szablon</label>
+              <label>Template</label>
               <div className="template-picker-controls">
                 <select
                   className="template-picker-select"
@@ -212,7 +212,7 @@ export function WorkBlockModal({
                     else setSelectedTemplateId(null);
                   }}
                 >
-                  <option value="">Wybierz szablon…</option>
+                  <option value="">Choose a template…</option>
                   {blockTemplates.map(t => (
                     <option key={t.id} value={t.id}>{t.name}</option>
                   ))}
@@ -222,8 +222,8 @@ export function WorkBlockModal({
                     type="button"
                     className="template-clear-btn"
                     onClick={() => setSelectedTemplateId(null)}
-                    title="Wyczyść wybór szablonu"
-                    aria-label="Wyczyść wybór szablonu"
+                    title="Clear template selection"
+                    aria-label="Clear template selection"
                   >×</button>
                 )}
               </div>
@@ -232,11 +232,11 @@ export function WorkBlockModal({
 
           {blockType === 'auto' && (
           <details className="form-group agenda-filters-details" open>
-            <summary>Filtry</summary>
+            <summary>Filters</summary>
 
             {areas.length > 0 && (
               <div className="agenda-filter-section" role="group" aria-labelledby="filter-label-areas">
-                <span id="filter-label-areas" className="agenda-filter-label">Obszary</span>
+                <span id="filter-label-areas" className="agenda-filter-label">Areas</span>
                 <div className="agenda-filter-checkboxes">
                   {areas.map(a => {
                     const active = areaIds.includes(a.id);
@@ -280,7 +280,7 @@ export function WorkBlockModal({
 
             {filteredProjects.length > 0 && (
               <div className="agenda-filter-section" role="group" aria-labelledby="filter-label-projects">
-                <span id="filter-label-projects" className="agenda-filter-label">Projekty</span>
+                <span id="filter-label-projects" className="agenda-filter-label">Projects</span>
                 <div className="agenda-filter-checkboxes">
                   {filteredProjects.map(p => (
                     <button
@@ -299,7 +299,7 @@ export function WorkBlockModal({
 
             {contexts.length > 0 && (
               <div className="agenda-filter-section" role="group" aria-labelledby="filter-label-contexts">
-                <span id="filter-label-contexts" className="agenda-filter-label">Konteksty</span>
+                <span id="filter-label-contexts" className="agenda-filter-label">Contexts</span>
                 <div className="agenda-filter-checkboxes">
                   {contexts.map(c => (
                     <button
@@ -346,11 +346,11 @@ export function WorkBlockModal({
                 className="delete-task-btn"
                 onClick={onDelete}
               >
-                Usuń blok
+                Delete block
               </button>
             )}
             <button type="submit" className="btn-primary">
-              {isEdit ? 'Zapisz' : 'Dodaj'}
+              {isEdit ? 'Save' : 'Add'}
             </button>
           </div>
         </form>

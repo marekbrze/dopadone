@@ -136,19 +136,19 @@ export function ZakupyView({
     return (
       <div className="zakupy-view">
         <div className="zakupy-empty">
-          <p className="zakupy-empty-text">Brak sklepów. Dodaj pierwszy sklep lub kategorię.</p>
+          <p className="zakupy-empty-text">No stores. Add your first store or category.</p>
           <button
             className="zakupy-add-shop-btn"
             onClick={() => setAddingShop(true)}
           >
-            Dodaj sklep
+            Add store
           </button>
           {addingShop && (
             <div className="zakupy-new-shop-inline">
               <input
                 ref={newShopInputRef}
                 type="text"
-                placeholder="Nazwa sklepu..."
+                placeholder="Name sklepu..."
                 value={newShopName}
                 onChange={e => setNewShopName(e.target.value)}
                 onKeyDown={e => {
@@ -157,7 +157,7 @@ export function ZakupyView({
                 }}
                 onBlur={() => { if (!newShopName.trim()) { setAddingShop(false); } }}
               />
-              <button className="zakupy-inline-confirm" onClick={handleAddShop}>Dodaj</button>
+              <button className="zakupy-inline-confirm" onClick={handleAddShop}>Add</button>
             </div>
           )}
         </div>
@@ -169,7 +169,7 @@ export function ZakupyView({
     <div className="zakupy-view">
       {allBought && (
         <div className="zakupy-all-bought">
-          Wszystko kupione
+          Everything kupione
         </div>
       )}
 
@@ -226,7 +226,7 @@ export function ZakupyView({
             {!isCollapsed && (
               <div className="zakupy-shop-body">
                 {isEmpty && (
-                  <p className="zakupy-shop-empty">Lista jest pusta</p>
+                  <p className="zakupy-shop-empty">List jest pusta</p>
                 )}
 
                 {undone.map(task => {
@@ -283,7 +283,7 @@ export function ZakupyView({
                           <button
                             className="zakupy-item-delete"
                             onClick={() => onDeleteItem(task.id)}
-                            aria-label={`Usuń ${task.name}`}
+                            aria-label={`Delete ${task.name}`}
                           >
                             ×
                           </button>
@@ -297,14 +297,14 @@ export function ZakupyView({
                   <input
                     ref={el => { quickAddRefs.current[project.id] = el; }}
                     type="text"
-                    placeholder="Dodaj pozycję..."
+                    placeholder="Add an item..."
                     value={quickAddValues[project.id] ?? ''}
                     onChange={e => setQuickAddValues(prev => ({ ...prev, [project.id]: e.target.value }))}
                     onKeyDown={e => {
                       if (e.key === 'Enter') handleAddItem(project.id);
                       if (e.key === 'Escape') setQuickAddValues(prev => ({ ...prev, [project.id]: '' }));
                     }}
-                    aria-label={`Dodaj pozycję do ${project.name}`}
+                    aria-label={`Add an item to ${project.name}`}
                   />
                 </div>
 
@@ -329,7 +329,7 @@ export function ZakupyView({
                         <button
                           className="zakupy-item-delete"
                           onClick={() => onDeleteItem(task.id)}
-                          aria-label={`Usuń ${task.name}`}
+                          aria-label={`Delete ${task.name}`}
                         >
                           ×
                         </button>
@@ -349,7 +349,7 @@ export function ZakupyView({
             <input
               ref={newShopInputRef}
               type="text"
-              placeholder="Nazwa sklepu..."
+              placeholder="Name sklepu..."
               value={newShopName}
               onChange={e => setNewShopName(e.target.value)}
               onKeyDown={e => {
@@ -359,7 +359,7 @@ export function ZakupyView({
               onBlur={() => { if (!newShopName.trim()) setAddingShop(false); }}
               autoFocus
             />
-            <button className="zakupy-inline-confirm" onClick={handleAddShop}>Dodaj</button>
+            <button className="zakupy-inline-confirm" onClick={handleAddShop}>Add</button>
           </div>
         ) : (
           <button className="zakupy-add-shop-btn" onClick={() => setAddingShop(true)}>

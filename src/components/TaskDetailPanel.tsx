@@ -12,9 +12,9 @@ function normalizeProjectStartDate(startDate: string | null | undefined): string
 }
 
 const ENERGY_LEVELS: { value: Effort; label: string; color: string; bars: number }[] = [
-  { value: 'low',    label: 'Niski',   color: '#5a7a5e', bars: 1 },
-  { value: 'medium', label: 'Średni',  color: '#a07830', bars: 2 },
-  { value: 'high',   label: 'Wysoki',  color: '#a33a2a', bars: 3 },
+  { value: 'low',    label: 'Low',   color: '#5a7a5e', bars: 1 },
+  { value: 'medium', label: 'Medium',  color: '#a07830', bars: 2 },
+  { value: 'high',   label: 'High',  color: '#a33a2a', bars: 3 },
 ];
 
 
@@ -26,7 +26,7 @@ const priorityColors: Record<Task['priority'], string> = {
 
 const priorityLabels: Record<Task['priority'], string> = {
   low: 'Niska',
-  medium: 'Średnia',
+  medium: 'Medium',
   high: 'Wysoka',
 };
 
@@ -91,45 +91,45 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
   const handleStartDateChange = (val: string) => {
     const date = val || null;
     if (date && projectStartMin && date < projectStartMin) {
-      setStartDateError(`Data nie może być wcześniejsza niż data rozpoczęcia projektu (${projectStartMin})`);
+      setStartDateError(`The date cannot be earlier than the project start date (${projectStartMin})`);
       return;
     }
     if (date && task.endDate && date > task.endDate) {
-      setStartDateError('Data rozpoczęcia nie może być późniejsza niż data zakończenia zadania');
+      setStartDateError('The start date cannot be later than the task end date');
       return;
     }
     setStartDateError('');
     onUpdate('startDate', date);
     if (date && task.plannedDate && task.plannedDate < date) {
-      setPlannedDateError('Data planowania jest teraz wcześniejsza niż data rozpoczęcia. Zaktualizuj ją.');
+      setPlannedDateError('The planning date is now earlier than the start date. Update it.');
     }
   };
 
   const handleEndDateChange = (val: string) => {
     const date = val || null;
     if (date && projectEndMax && date > projectEndMax) {
-      setEndDateError(`Data nie może być późniejsza niż data zakończenia projektu (${projectEndMax})`);
+      setEndDateError(`The date cannot be later than the project end date (${projectEndMax})`);
       return;
     }
     if (date && task.startDate && date < task.startDate) {
-      setEndDateError('Data zakończenia nie może być wcześniejsza niż data rozpoczęcia zadania');
+      setEndDateError('The end date cannot be earlier than the task start date');
       return;
     }
     setEndDateError('');
     onUpdate('endDate', date);
     if (date && task.plannedDate && task.plannedDate > date) {
-      setPlannedDateError('Data planowania jest teraz późniejsza niż data zakończenia. Zaktualizuj ją.');
+      setPlannedDateError('The planning date is now later than the end date. Update it.');
     }
   };
 
   const handlePlannedDateChange = (val: string) => {
     const date = val || null;
     if (date && task.startDate && date < task.startDate) {
-      setPlannedDateError('Data planowania nie może być wcześniejsza niż data rozpoczęcia zadania');
+      setPlannedDateError('The planning date cannot be earlier than the task start date');
       return;
     }
     if (date && task.endDate && date > task.endDate) {
-      setPlannedDateError('Data planowania nie może być późniejsza niż data zakończenia zadania');
+      setPlannedDateError('The planning date cannot be later than the task end date');
       return;
     }
     setPlannedDateError('');
@@ -145,12 +145,12 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
       aria-labelledby="task-detail-title"
     >
       <div className="detail-header">
-        <span className="detail-title" id="task-detail-title">Szczegóły zadania</span>
-        <button className="close-btn" onClick={onClose} aria-label="Zamknij">✕</button>
+        <span className="detail-title" id="task-detail-title">Task details</span>
+        <button className="close-btn" onClick={onClose} aria-label="Close">✕</button>
       </div>
       <div className="task-detail-body">
         <div className="detail-field">
-          <label>Nazwa</label>
+          <label>Name</label>
           <input
             className="detail-name-input"
             value={localName}
@@ -168,7 +168,7 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
               checked={task.done}
               onChange={() => onUpdate('done', !task.done)}
             />
-            <span>{task.done ? 'Ukończone' : 'Do zrobienia'}</span>
+            <span>{task.done ? 'Completed' : 'To do'}</span>
           </label>
         </div>
 
@@ -180,7 +180,7 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
               checked={task.blocking}
               onChange={() => onUpdate('blocking', !task.blocking)}
             />
-            <span>Ktoś czeka na moje działanie</span>
+            <span>Someone is waiting on my action</span>
           </label>
         </div>
 
@@ -219,13 +219,13 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
         </div>
 
         <div className="detail-field">
-          <label>Kontekst</label>
+          <label>Context</label>
           <select
             className="detail-select"
             value={task.contextId ?? ''}
             onChange={e => onUpdate('contextId', e.target.value || null)}
           >
-            <option value="">(brak kontekstu)</option>
+            <option value="">(no context)</option>
             {contexts.map(c => (
               <option key={c.id} value={c.id}>{c.icon} {c.name}</option>
             ))}
@@ -239,13 +239,13 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
             value={localNotes}
             onChange={e => setLocalNotes(e.target.value)}
             onBlur={commitNotes}
-            placeholder="Dodaj notatki..."
+            placeholder="Add notes..."
             rows={4}
           />
         </div>
 
         <div className="detail-field">
-          <label>Data rozpoczęcia</label>
+          <label>Start date</label>
           <div className="detail-date-row">
             <input
               type="date"
@@ -259,8 +259,8 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
               <button
                 className="close-btn"
                 onClick={() => { setStartDateError(''); setPlannedDateError(''); onUpdate('startDate', null); }}
-                title="Wyczyść datę rozpoczęcia"
-                  aria-label="Wyczyść datę"
+                title="Clear start date"
+                  aria-label="Clear date"
               >✕</button>
             )}
           </div>
@@ -268,7 +268,7 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
         </div>
 
         <div className="detail-field">
-          <label>Data zakończenia</label>
+          <label>End date</label>
           <div className="detail-date-row">
             <input
               type="date"
@@ -282,8 +282,8 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
               <button
                 className="close-btn"
                 onClick={() => { setEndDateError(''); setPlannedDateError(''); onUpdate('endDate', null); }}
-                title="Wyczyść datę zakończenia"
-                  aria-label="Wyczyść datę"
+                title="Clear end date"
+                  aria-label="Clear date"
               >✕</button>
             )}
           </div>
@@ -294,12 +294,12 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
           <label>Data planowania</label>
           {task.isNext && !task.plannedDate && (
             <div className="detail-next-badge">
-              <span className="detail-next-label">następne / dowolnie</span>
+              <span className="detail-next-label">next / any</span>
               <button
                 className="close-btn"
                 onClick={() => onUpdate('isNext', false)}
-                title="Usuń 'następne'"
-                aria-label="Wyczyść"
+                title="Clear 'next'"
+                aria-label="Clear"
               >✕</button>
             </div>
           )}
@@ -316,8 +316,8 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
               <button
                 className="close-btn"
                 onClick={() => { setPlannedDateError(''); onUpdate('plannedDate', null); }}
-                title="Wyczyść datę planowania"
-                  aria-label="Wyczyść datę"
+                title="Clear planning date"
+                  aria-label="Clear date"
               >✕</button>
             )}
           </div>
@@ -326,27 +326,27 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
               className="detail-next-set-btn"
               onClick={() => onUpdate('isNext', true)}
             >
-              Ustaw jako następne
+              Set as next
             </button>
           )}
           {plannedDateError && <span className="detail-date-error">{plannedDateError}</span>}
         </div>
 
         <div className="detail-field">
-          <label>Następna akcja</label>
+          <label>Next action</label>
           <input
             className="detail-name-input"
             value={nextAction}
             onChange={e => setNextAction(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter' && nextAction.trim()) onCompleteWithNextAction(nextAction.trim()); }}
-            placeholder="Wpisz następne zadanie..."
+            placeholder="Enter the next task..."
           />
           <button
             className="next-action-btn"
             onClick={() => onCompleteWithNextAction(nextAction.trim())}
             disabled={!nextAction.trim()}
           >
-            Zakończ i utwórz
+            Finish and create
           </button>
         </div>
 
@@ -356,7 +356,7 @@ export function TaskDetailPanel({ task, contexts, project, onUpdate, onDelete, o
               Rozbij
             </button>
           )}
-          <button className="delete-task-btn" onClick={onDelete}>Usuń zadanie</button>
+          <button className="delete-task-btn" onClick={onDelete}>Delete task</button>
         </div>
       </div>
       {showSplitModal && (

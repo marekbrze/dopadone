@@ -144,7 +144,7 @@ function snap15(minutes: number): number {
 }
 
 const EFFORT_ORDER: (Effort | null)[] = ['high', 'medium', 'low', null];
-const EFFORT_LABELS: Record<string, string> = { high: 'Wysoki', medium: 'Średni', low: 'Niski' };
+const EFFORT_LABELS: Record<string, string> = { high: 'High', medium: 'Medium', low: 'Low' };
 
 function Clock() {
   const [time, setTime] = useState(() => new Date());
@@ -433,7 +433,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
       if (!effortMap.has(key)) {
         effortMap.set(key, {
           effort: task.effort,
-          effortLabel: task.effort ? EFFORT_LABELS[task.effort] : 'Bez wysiłku',
+          effortLabel: task.effort ? EFFORT_LABELS[task.effort] : 'No effort',
           tasks: [],
         });
       }
@@ -464,7 +464,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
       .sort((a, b) => a.project.name.localeCompare(b.project.name));
   }, [displayBlock, blockUndoneTasks, blockDoneTasks, projects, notes]);
 
-  const dateLabel = now.toLocaleDateString('pl-PL', {
+  const dateLabel = now.toLocaleDateString('en-US', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -542,7 +542,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
       if (!effortMap.has(key)) {
         effortMap.set(key, {
           effort: task.effort,
-          effortLabel: task.effort ? EFFORT_LABELS[task.effort] : 'Bez wysiłku',
+          effortLabel: task.effort ? EFFORT_LABELS[task.effort] : 'No effort',
           tasks: [],
         });
       }
@@ -596,7 +596,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
           <div className="today-header-rule" />
           {todayProcessingCount > 0 && onStartTodayProcessing && (
             <button className="today-processing-btn" onClick={onStartTodayProcessing}>
-              Przegląd <span className="today-processing-badge">{todayProcessingCount}</span>
+              Review <span className="today-processing-badge">{todayProcessingCount}</span>
             </button>
           )}
           <button className="planuj-header-btn" onClick={() => setShowPlanuj(true)}>
@@ -624,13 +624,13 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                 </span>
               </>
             ) : (
-              <span className="today-mobile-block-title today-mobile-no-block">Brak aktywnego bloku</span>
+              <span className="today-mobile-block-title today-mobile-no-block">None aktywnego bloku</span>
             )}
           </div>
           <button
             className="today-mobile-agenda-btn"
             onClick={() => setMobileAgendaOpen(true)}
-            aria-label="Otwórz harmonogram"
+            aria-label="Open harmonogram"
           >≡</button>
         </div>
 
@@ -639,7 +639,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
           <aside className={`today-agenda${mobileAgendaOpen ? ' mobile-open' : ''}`} style={{ width: agendaWidth }}>
             <div className="today-agenda-mobile-close">
               <span>Harmonogram dnia</span>
-              <button onClick={() => setMobileAgendaOpen(false)} aria-label="Zamknij">✕</button>
+              <button onClick={() => setMobileAgendaOpen(false)} aria-label="Close">✕</button>
             </div>
             <div className="today-agenda-heading">
               Harmonogram dnia
@@ -981,21 +981,21 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                         value={taskGrouping}
                         onChange={e => setAndSaveGrouping(e.target.value as TaskGrouping)}
                       >
-                        <option value="none">Brak grupowania</option>
-                        <option value="area">Obszar</option>
-                        <option value="context">Kontekst</option>
-                        <option value="effort">Wysiłek</option>
+                        <option value="none">None grupowania</option>
+                        <option value="area">Area</option>
+                        <option value="context">Context</option>
+                        <option value="effort">Effort</option>
                       </select>
                       <button
                         className="today-block-duplicate-btn"
                         onClick={() => onDuplicateWorkBlock(displayBlock.id)}
-                        title="Duplikuj blok"
+                        title="Duplicate block"
                       >Duplikuj</button>
                       <button
                         className="today-block-duplicate-btn"
                         onClick={() => setEditingBlock(displayBlock)}
-                        title="Edytuj blok"
-                      >Edytuj blok</button>
+                        title="Edit block"
+                      >Edit block</button>
                     </div>
                   </div>
                 </div>
@@ -1003,12 +1003,12 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                   <div className="today-active-tasks">
                     {blockUndoneTasks.length === 0 && blockDoneTasks.length === 0 ? (
                       <div className="today-active-empty">
-                        Brak zadań przypisanych do tego bloku.
+                        No tasks assigned to this block.
                       </div>
                     ) : (
                       <>
                         <div className="today-tasks-section-label">
-                          Zadania
+                          Tasks
                           <span className="today-tasks-count">
                             {blockDoneTasks.length}/{blockUndoneTasks.length + blockDoneTasks.length}
                           </span>
@@ -1036,8 +1036,8 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                               <button
                                 className="today-task-remove-btn"
                                 onClick={e => { e.stopPropagation(); handleRemoveTaskFromBlock(task.id); }}
-                                title="Usuń z bloku"
-                                aria-label="Usuń zadanie"
+                                title="Delete z bloku"
+                                aria-label="Delete task"
                               >✕</button>
                             )}
                           </div>
@@ -1071,8 +1071,8 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                                       <button
                                         className="today-task-remove-btn"
                                         onClick={e => { e.stopPropagation(); handleRemoveTaskFromBlock(task.id); }}
-                                        title="Usuń z bloku"
-                                        aria-label="Usuń zadanie"
+                                        title="Delete z bloku"
+                                        aria-label="Delete task"
                                       >✕</button>
                                     )}
                                   </div>
@@ -1109,8 +1109,8 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                                   <button
                                     className="today-task-remove-btn"
                                     onClick={e => { e.stopPropagation(); handleRemoveTaskFromBlock(task.id); }}
-                                    title="Usuń z bloku"
-                                    aria-label="Usuń zadanie"
+                                    title="Delete z bloku"
+                                    aria-label="Delete task"
                                   >✕</button>
                                 )}
                               </div>
@@ -1145,8 +1145,8 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                                   <button
                                     className="today-task-remove-btn"
                                     onClick={e => { e.stopPropagation(); handleRemoveTaskFromBlock(task.id); }}
-                                    title="Usuń z bloku"
-                                    aria-label="Usuń zadanie"
+                                    title="Delete z bloku"
+                                    aria-label="Delete task"
                                   >✕</button>
                                 )}
                               </div>
@@ -1156,7 +1156,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                         {blockDoneTasks.length > 0 && (
                           <div className="block-done-section">
                             <button className="block-done-toggle" onClick={() => setShowBlockDone(v => !v)}>
-                              {showBlockDone ? '▾' : '▸'} Ukończone ({blockDoneTasks.length})
+                              {showBlockDone ? '▾' : '▸'} Completed ({blockDoneTasks.length})
                             </button>
                             {showBlockDone && blockDoneTasks.map(task => (
                               <div
@@ -1181,8 +1181,8 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                                   <button
                                     className="today-task-remove-btn"
                                     onClick={e => { e.stopPropagation(); handleRemoveTaskFromBlock(task.id); }}
-                                    title="Usuń z bloku"
-                                    aria-label="Usuń zadanie"
+                                    title="Delete z bloku"
+                                    aria-label="Delete task"
                                   >✕</button>
                                 )}
                               </div>
@@ -1193,10 +1193,10 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                     )}
                   </div>
                   <div className="today-active-notes">
-                    <div className="agenda-block-notes-header">Notatki projektów</div>
+                    <div className="agenda-block-notes-header">Project notes</div>
                     <div className="agenda-block-notes-body">
                       {blockProjectNoteGroups.length === 0 ? (
-                        <p className="agenda-block-panel-empty">Brak projektów z zadaniami w tym bloku.</p>
+                        <p className="agenda-block-panel-empty">No projects with tasks in this block.</p>
                       ) : blockProjectNoteGroups.map(({ project, notes: pNotes }) => (
                         <div key={project.id} className="block-notes-project-group">
                           <div className="block-notes-project-header">
@@ -1209,12 +1209,12 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                                 {note.title && <div className="block-note-title">{note.title}</div>}
                                 <div className="block-note-content">{renderMarkdown(note.content)}</div>
                                 <div className="block-note-meta">
-                                  {new Date(note.updatedAt).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })}
+                                  {new Date(note.updatedAt).toLocaleDateString('en-US', { day: 'numeric', month: 'short' })}
                                   <button
                                     className="block-note-delete"
                                     onClick={() => onDeleteNote(note.id)}
-                                    title="Usuń notatkę"
-                                    aria-label="Usuń notatkę"
+                                    title="Delete note"
+                                    aria-label="Delete note"
                                   >✕</button>
                                 </div>
                               </div>
@@ -1223,7 +1223,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                           <div className="block-note-add">
                             <textarea
                               className="block-note-add-input"
-                              placeholder={`Dodaj notatkę do „${project.name}"…`}
+                              placeholder={`Add a note to "${project.name}"…`}
                               value={noteInputs[project.id] ?? ''}
                               onChange={e => setNoteInputs(prev => ({ ...prev, [project.id]: e.target.value }))}
                               onKeyDown={async e => {
@@ -1243,7 +1243,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                                 await onAddNote(project.id, { content });
                                 setNoteInputs(prev => ({ ...prev, [project.id]: '' }));
                               }}
-                            >Dodaj</button>
+                            >Add</button>
                           </div>
                         </div>
                       ))}
@@ -1256,13 +1256,13 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                 <div className="today-active-empty-state">
                   <div className="today-active-empty-icon">◎</div>
                   <div className="today-active-empty-msg">
-                    Żaden blok nie jest teraz aktywny.
+                    No block is active right now.
                   </div>
                   {(nextBlock || nextEvent) && (
                     <div className="today-active-empty-sub">
                       {nextBlock && (
                         <div>
-                          Następny blok: <strong>{nextBlock.title}</strong> o {formatTime(nextBlock.startMinutes)}
+                          Next block: <strong>{nextBlock.title}</strong> o {formatTime(nextBlock.startMinutes)}
                           {secondsUntilNextBlock != null && (
                             <span className="today-block-countdown" style={{ marginLeft: 8, color: 'var(--text-faint)' }}>
                               za {formatCountdown(secondsUntilNextBlock)}
@@ -1272,7 +1272,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                       )}
                       {nextEvent && (
                         <div>
-                          Następne wydarzenie: <strong>{nextEvent.title}</strong> o {formatTime(nextEvent.startMinutes ?? 0)}
+                          Next event: <strong>{nextEvent.title}</strong> o {formatTime(nextEvent.startMinutes ?? 0)}
                           {secondsUntilNextEvent != null && (
                             <span className="today-block-countdown" style={{ marginLeft: 8, color: 'var(--text-faint)' }}>
                               za {formatCountdown(secondsUntilNextEvent)}
@@ -1287,17 +1287,17 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                   <input
                     type="text"
                     className="inbox-add-input"
-                    placeholder="Dodaj zadanie do Inboxu..."
+                    placeholder="Add a task to Inbox..."
                     value={newPlannedTaskName}
                     onChange={e => setNewPlannedTaskName(e.target.value)}
-                    aria-label="Nowe zadanie"
+                    aria-label="New task"
                     onKeyDown={e => { if (e.key === 'Enter') handleAddPlannedTask(); }}
                   />
                   <button
                     className="inbox-add-btn"
                     onClick={handleAddPlannedTask}
                     disabled={!newPlannedTaskName.trim()}
-                  >Dodaj</button>
+                  >Add</button>
                 </div>
                 {plannedTasks.length > 0 && (
                   <div className="today-planned-section">
@@ -1306,7 +1306,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                         className="today-planned-toggle"
                         onClick={() => setPlannedExpanded(v => !v)}
                       >
-                        {plannedExpanded ? '▾' : '▸'} Zaplanowane na dziś
+                        {plannedExpanded ? '▾' : '▸'} Scheduled for today
                         <span className="today-tasks-count"> ({plannedTasks.length})</span>
                       </button>
                       <select
@@ -1314,10 +1314,10 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                         value={taskGrouping}
                         onChange={e => setAndSaveGrouping(e.target.value as TaskGrouping)}
                       >
-                        <option value="none">Brak grupowania</option>
-                        <option value="area">Obszar</option>
-                        <option value="context">Kontekst</option>
-                        <option value="effort">Wysiłek</option>
+                        <option value="none">None grupowania</option>
+                        <option value="area">Area</option>
+                        <option value="context">Context</option>
+                        <option value="effort">Effort</option>
                       </select>
                     </div>
                     {plannedExpanded && (
@@ -1427,7 +1427,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                       className="inbox-done-toggle"
                       onClick={() => setShowPlannedDone(v => !v)}
                     >
-                      {showPlannedDone ? '▾' : '▸'} Ukończone ({plannedDoneTasks.length})
+                      {showPlannedDone ? '▾' : '▸'} Completed ({plannedDoneTasks.length})
                     </button>
                     {showPlannedDone && (
                       <div className="inbox-list inbox-list-done">

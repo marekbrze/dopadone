@@ -15,8 +15,8 @@ interface Props {
 }
 
 const MONTHS = [
-  'Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec',
-  'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień',
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
 function daysInMonth(year: number, month: number): number {
@@ -132,12 +132,12 @@ export function ProjectDetailPanel({ project, tasks, lifters, onUpdate, onMoveTo
       aria-labelledby="project-detail-title"
     >
       <div className="detail-header">
-        <span className="detail-title" id="project-detail-title">Projekt</span>
-        <button className="close-btn" onClick={onClose} aria-label="Zamknij">✕</button>
+        <span className="detail-title" id="project-detail-title">Project</span>
+        <button className="close-btn" onClick={onClose} aria-label="Close">✕</button>
       </div>
       <div className="task-detail-body">
         <div className="detail-field">
-          <label>Nazwa</label>
+          <label>Name</label>
           <input
             className="detail-name-input"
             value={localName}
@@ -157,7 +157,7 @@ export function ProjectDetailPanel({ project, tasks, lifters, onUpdate, onMoveTo
             value={project.lifterId ?? ''}
             onChange={e => onMoveToLifter(e.target.value || null)}
           >
-            <option value="">(brak)</option>
+            <option value="">(none)</option>
             {lifters.map(l => (
               <option key={l.id} value={l.id}>{l.name}</option>
             ))}
@@ -165,7 +165,7 @@ export function ProjectDetailPanel({ project, tasks, lifters, onUpdate, onMoveTo
         </div>
 
         <div className="detail-field">
-          <label>Data rozpoczęcia</label>
+          <label>Start date</label>
           <div className="detail-date-row">
             <select
               value={startYear}
@@ -181,7 +181,7 @@ export function ProjectDetailPanel({ project, tasks, lifters, onUpdate, onMoveTo
               onChange={e => handleMonthChange(e.target.value)}
               disabled={!startYear}
             >
-              <option value="">(miesiąc)</option>
+              <option value="">(month)</option>
               {MONTHS.map((m, i) => (
                 <option key={i} value={String(i + 1).padStart(2, '0')}>{m}</option>
               ))}
@@ -191,7 +191,7 @@ export function ProjectDetailPanel({ project, tasks, lifters, onUpdate, onMoveTo
               onChange={e => handleDayChange(e.target.value)}
               disabled={!startMonth}
             >
-              <option value="">(dzień)</option>
+              <option value="">(day)</option>
               {days.map(d => (
                 <option key={d} value={d}>{parseInt(d)}</option>
               ))}
@@ -203,15 +203,15 @@ export function ProjectDetailPanel({ project, tasks, lifters, onUpdate, onMoveTo
                   setStartYear(''); setStartMonth(''); setStartDay('');
                   onUpdate({ startDate: null });
                 }}
-                title="Wyczyść datę rozpoczęcia"
-                aria-label="Wyczyść"
+                title="Clear start date"
+                aria-label="Clear"
               >✕</button>
             )}
           </div>
         </div>
 
         <div className="detail-field">
-          <label>Data zakończenia</label>
+          <label>End date</label>
           <div className="detail-date-row">
             <input
               type="date"
@@ -223,25 +223,25 @@ export function ProjectDetailPanel({ project, tasks, lifters, onUpdate, onMoveTo
               <button
                 className="close-btn"
                 onClick={() => onUpdate({ endDate: null })}
-                title="Wyczyść datę zakończenia"
-                aria-label="Wyczyść"
+                title="Clear end date"
+                aria-label="Clear"
               >✕</button>
             )}
           </div>
         </div>
 
         <div className="project-danger-zone">
-          <button className="move-area-btn" onClick={onMoveToArea}>Przenieś do innego obszaru</button>
-          <button className="archive-project-btn" onClick={onArchive}>Archiwizuj projekt</button>
-          <button className="delete-task-btn" onClick={onDelete}>Usuń projekt</button>
+          <button className="move-area-btn" onClick={onMoveToArea}>Move do innego obszaru</button>
+          <button className="archive-project-btn" onClick={onArchive}>Archive project</button>
+          <button className="delete-task-btn" onClick={onDelete}>Delete project</button>
         </div>
       </div>
     </div>
 
     {pendingEndDate !== undefined && (
       <ConfirmModal
-        title="Zmiana daty zakończenia projektu"
-        message={`Nowa data zakończenia projektu (${pendingEndDate}) jest wcześniejsza niż daty zakończenia niektórych zadań. Daty zakończenia tych zadań zostaną automatycznie zmienione na ${pendingEndDate}.`}
+        title="Changing the project end date"
+        message={`The new project end date (${pendingEndDate}) is earlier than the end dates of some tasks. Those task end dates will be automatically changed to ${pendingEndDate}.`}
         onConfirm={confirmEndDateChange}
         onCancel={() => setPendingEndDate(undefined)}
       />

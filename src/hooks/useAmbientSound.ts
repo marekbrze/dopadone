@@ -4,9 +4,9 @@ export type SoundId = 'white-noise' | 'pink-noise' | 'brown-noise' | 'rain' | 'f
 type SoundType = 'generated' | 'file';
 
 export const SOUNDS: { id: SoundId; label: string; type: SoundType }[] = [
-  { id: 'white-noise', label: 'Szum biały', type: 'generated' },
-  { id: 'pink-noise',  label: 'Szum różowy', type: 'generated' },
-  { id: 'brown-noise', label: 'Szum brązowy', type: 'generated' },
+  { id: 'white-noise', label: 'White noise', type: 'generated' },
+  { id: 'pink-noise',  label: 'Pink noise', type: 'generated' },
+  { id: 'brown-noise', label: 'Brown noise', type: 'generated' },
   { id: 'rain',        label: 'Deszcz', type: 'file' },
   { id: 'forest',      label: 'Las', type: 'file' },
   { id: 'cafe',        label: 'Kawiarnia', type: 'file' },

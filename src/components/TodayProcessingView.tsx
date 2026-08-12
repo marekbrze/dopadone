@@ -130,14 +130,14 @@ export function TodayProcessingView({ tasks, projects, today, onUpdateTask, onDo
   const priorityColors: Record<string, string> = { low: '#5a7a5e', medium: '#a07830', high: '#a33a2a' };
   const parsed = parseDateInput(parserText);
 
-  const NO_HINT_LABELS = new Set(['Dziś', 'Jutro', 'Weekend', 'Następny tydzień']);
+  const NO_HINT_LABELS = new Set(['Today', 'Tomorrow', 'Weekend', 'Next week']);
 
   return (
-    <div className="processing-view" role="region" aria-label="Przegląd zadań na dziś">
+    <div className="processing-view" role="region" aria-label="Today's task review">
       <div className="tp-shell">
-        <h1 className="tp-sr-heading">Przegląd zadań</h1>
+        <h1 className="tp-sr-heading">Task review</h1>
 
-        <div className="tp-counter" aria-label={`Zadanie ${idx + 1} z ${total}`}>
+        <div className="tp-counter" aria-label={`Task ${idx + 1} z ${total}`}>
           {idx + 1}/{total}
         </div>
 
@@ -146,7 +146,7 @@ export function TodayProcessingView({ tasks, projects, today, onUpdateTask, onDo
           className="tp-task-card"
           tabIndex={-1}
           role="group"
-          aria-label={`Zadanie: ${task.name}`}
+          aria-label={`Task: ${task.name}`}
         >
           <div className="tp-task-name">{task.name}</div>
           <div className="tp-task-meta">
@@ -156,22 +156,22 @@ export function TodayProcessingView({ tasks, projects, today, onUpdateTask, onDo
               </span>
             )}
             <span className="tp-task-priority" style={{ color: priorityColors[task.priority] }}>
-              {task.priority === 'low' ? 'Niski' : task.priority === 'medium' ? 'Średni' : 'Wysoki'}
+              {task.priority === 'low' ? 'Low' : task.priority === 'medium' ? 'Medium' : 'High'}
             </span>
             {task.plannedDate && (
               <span className="tp-task-date">
-                {task.plannedDate === today ? 'Dziś' : formatPlannedDate(task.plannedDate, today)}
+                {task.plannedDate === today ? 'Today' : formatPlannedDate(task.plannedDate, today)}
               </span>
             )}
-            {task.isNext && <span className="tp-task-date">Następne</span>}
+            {task.isNext && <span className="tp-task-date">Next</span>}
           </div>
         </div>
 
         <div className="proc-option-step proc-date-step" role="group" aria-label="Opcje daty">
           <div className="proc-step-hint">
-            Wybierz klawiszem lub klikiem, potwierdź <kbd>↵</kbd>
+            Choose with a key or click, confirm <kbd>↵</kbd>
           </div>
-          <div className="proc-options-grid" role="radiogroup" aria-label="Wybierz datę">
+          <div className="proc-options-grid" role="radiogroup" aria-label="Choose a date">
             {dateOptions.map(opt => {
               if (opt.isCustom) {
                 if (showParser) {
@@ -239,10 +239,10 @@ export function TodayProcessingView({ tasks, projects, today, onUpdateTask, onDo
 
         <div className="tp-actions" role="group" aria-label="Akcje">
           <button className="tp-action-btn tp-done-btn" onClick={markDone} aria-keyshortcuts="d">
-            Zakończ <kbd aria-hidden="true">d</kbd>
+            Finish <kbd aria-hidden="true">d</kbd>
           </button>
           <button className="tp-action-btn tp-skip-btn" onClick={skip} aria-keyshortcuts="s">
-            Pomiń <kbd aria-hidden="true">s</kbd>
+            Skip <kbd aria-hidden="true">s</kbd>
           </button>
           {idx > 0 && (
             <button className="tp-action-btn tp-back-btn" onClick={goBack} aria-keyshortcuts="ArrowLeft">

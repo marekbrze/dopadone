@@ -2,9 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import type { Area, Effort, Lifter, Context, Project, ExportData, ImportPreview, ImportMode, BlockTemplate } from '../types';
 
 const ENERGY_LEVELS: { value: Effort; label: string; color: string }[] = [
-  { value: 'low',    label: 'Niski',   color: '#5a7a5e' },
-  { value: 'medium', label: 'Średni',  color: '#a07830' },
-  { value: 'high',   label: 'Wysoki',  color: '#a33a2a' },
+  { value: 'low',    label: 'Low',   color: '#5a7a5e' },
+  { value: 'medium', label: 'Medium',  color: '#a07830' },
+  { value: 'high',   label: 'High',  color: '#a33a2a' },
 ];
 import { db, isCloudSchema } from '../db';
 import { migrateToCloudSchema, connectToExistingCloud } from '../utils/cloudMigration';
@@ -121,10 +121,10 @@ export function SettingsModal({
     if (!url) return null;
     try {
       const parsed = new URL(url);
-      if (!parsed.hostname.endsWith('.dexie.cloud')) return 'URL musi wskazywać na domenę *.dexie.cloud';
+      if (!parsed.hostname.endsWith('.dexie.cloud')) return 'URL must point to a *.dexie.cloud domain';
       return null;
     } catch {
-      return 'Nieprawidłowy URL';
+      return 'Invalid URL';
     }
   };
 
@@ -238,7 +238,7 @@ export function SettingsModal({
       const preview = await previewImport(db, data);
       setImportPreview(preview);
     } catch (err) {
-      setImportError(err instanceof Error ? err.message : 'Błąd parsowania pliku');
+      setImportError(err instanceof Error ? err.message : 'Failed to parse file');
       setImportData(null);
       setImportPreview(null);
     }
@@ -256,7 +256,7 @@ export function SettingsModal({
       await executeImport(db, importData, importMode);
       window.location.reload();
     } catch (err) {
-      setImportError(err instanceof Error ? err.message : 'Błąd importu');
+      setImportError(err instanceof Error ? err.message : 'Import failed');
     } finally {
       setImporting(false);
     }
@@ -296,41 +296,41 @@ export function SettingsModal({
             value={activeCategory}
             onChange={e => setActiveCategory(e.target.value as typeof activeCategory)}
           >
-            <option value="obszary">Obszary</option>
-            <option value="konteksty">Konteksty</option>
-            <option value="projekty">Projekty</option>
-            <option value="szablony">Szablony bloków</option>
+            <option value="obszary">Areas</option>
+            <option value="konteksty">Contexts</option>
+            <option value="projekty">Projects</option>
+            <option value="szablony">Block templates</option>
             <option value="backup">Kopia zapasowa</option>
-            <option value="sync">Synchronizacja</option>
+            <option value="sync">Sync</option>
           </select>
-          <button className="settings-mobile-close-btn" onClick={onClose} aria-label="Zamknij">✕</button>
+          <button className="settings-mobile-close-btn" onClick={onClose} aria-label="Close">✕</button>
         </div>
 
         <div className="settings-sidebar">
-          <div className="settings-sidebar-title">Ustawienia</div>
+          <div className="settings-sidebar-title">Settings</div>
           <button
             className={`settings-nav-item ${activeCategory === 'obszary' ? 'active' : ''}`}
             onClick={() => setActiveCategory('obszary')}
           >
-            Obszary
+            Areas
           </button>
           <button
             className={`settings-nav-item ${activeCategory === 'konteksty' ? 'active' : ''}`}
             onClick={() => setActiveCategory('konteksty')}
           >
-            Konteksty
+            Contexts
           </button>
           <button
             className={`settings-nav-item ${activeCategory === 'projekty' ? 'active' : ''}`}
             onClick={() => setActiveCategory('projekty')}
           >
-            Projekty
+            Projects
           </button>
           <button
             className={`settings-nav-item ${activeCategory === 'szablony' ? 'active' : ''}`}
             onClick={() => setActiveCategory('szablony')}
           >
-            Szablony bloków
+            Block templates
           </button>
           <button
             className={`settings-nav-item ${activeCategory === 'backup' ? 'active' : ''}`}
@@ -342,21 +342,21 @@ export function SettingsModal({
             className={`settings-nav-item ${activeCategory === 'sync' ? 'active' : ''}`}
             onClick={() => setActiveCategory('sync')}
           >
-            Synchronizacja
+            Sync
           </button>
         </div>
 
         <div className="settings-content">
           <div className="settings-content-header">
             <span>
-              {activeCategory === 'obszary' ? 'Obszary i podobszary'
-                : activeCategory === 'konteksty' ? 'Konteksty'
-                : activeCategory === 'projekty' ? 'Zarchiwizowane projekty'
-                : activeCategory === 'szablony' ? 'Szablony bloków'
+              {activeCategory === 'obszary' ? 'Areas and subareas'
+                : activeCategory === 'konteksty' ? 'Contexts'
+                : activeCategory === 'projekty' ? 'Archived projects'
+                : activeCategory === 'szablony' ? 'Block templates'
                 : activeCategory === 'backup' ? 'Kopia zapasowa'
-                : 'Synchronizacja'}
+                : 'Sync'}
             </span>
-            <button className="close-btn" onClick={onClose} aria-label="Zamknij">✕</button>
+            <button className="close-btn" onClick={onClose} aria-label="Close">✕</button>
           </div>
           <div className="settings-content-body">
             {activeCategory === 'obszary' && (
@@ -377,28 +377,28 @@ export function SettingsModal({
                         <span className="drag-handle">⠿</span>
                         <span className="settings-area-swatch" style={{ background: area.color }} />
                         <span className="settings-area-name">{area.name}</span>
-                        {!area.isSystem && <button className="delete-btn" onClick={() => onDeleteArea(area.id)} aria-label="Usuń">✕</button>}
+                        {!area.isSystem && <button className="delete-btn" onClick={() => onDeleteArea(area.id)} aria-label="Delete">✕</button>}
                         {area.isSystem && <span className="settings-area-system">system</span>}
                       </div>
                       {areaLifters.map(lifter => (
                         <div key={lifter.id} className="settings-lifter-row">
                           <span className="settings-lifter-name">{lifter.name}</span>
-                          <button className="delete-btn" onClick={() => onDeleteLifter(lifter.id)} aria-label="Usuń">✕</button>
+                          <button className="delete-btn" onClick={() => onDeleteLifter(lifter.id)} aria-label="Delete">✕</button>
                         </div>
                       ))}
                     </div>
                   );
                 })}
-                {areas.length === 0 && <p className="empty-hint">Brak obszarów</p>}
+                {areas.length === 0 && <p className="empty-hint">No areas</p>}
                 <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--border-light)' }}>
                   <p style={{ fontSize: 11, color: 'var(--text-faint)', marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
-                    Konfiguracja
+                    Configuration
                   </p>
                   <button
                     className="cancel"
                     style={{ fontSize: 12, padding: '6px 12px', border: '1px solid var(--border)', borderRadius: 'var(--radius)', cursor: 'pointer', background: 'transparent', color: 'var(--text-muted)', fontFamily: 'inherit' }}
                     onClick={() => {
-                      if (!window.confirm('Spowoduje to usunięcie wszystkich danych i ponowne uruchomienie kreatora konfiguracji. Kontynuować?')) return;
+                      if (!window.confirm('This will delete all data and restart the setup wizard. Continue?')) return;
                       db.areas.clear();
                       db.lifters.clear();
                       db.projects.clear();
@@ -412,7 +412,7 @@ export function SettingsModal({
                       window.location.reload();
                     }}
                   >
-                    Powtórz onboarding
+                    Redo onboarding
                   </button>
                 </div>
               </div>
@@ -421,12 +421,12 @@ export function SettingsModal({
             {activeCategory === 'konteksty' && (
               <div>
                 <div className="contexts-list">
-                  {contexts.length === 0 && <p className="empty-hint">Brak kontekstów</p>}
+                  {contexts.length === 0 && <p className="empty-hint">No contexts</p>}
                   {contexts.map(ctx => (
                     <div key={ctx.id} className="context-row">
                       <span className="context-icon">{ctx.icon}</span>
                       <span className="context-name">{ctx.name}</span>
-                      <button className="delete-btn" onClick={() => onDeleteContext(ctx.id)} aria-label="Usuń">✕</button>
+                      <button className="delete-btn" onClick={() => onDeleteContext(ctx.id)} aria-label="Delete">✕</button>
                     </div>
                   ))}
                 </div>
@@ -446,12 +446,12 @@ export function SettingsModal({
                   <div className="context-add-row">
                     <input
                       type="text"
-                      placeholder="Nazwa kontekstu"
+                      placeholder="Context name"
                       value={ctxName}
                       onChange={e => setCtxName(e.target.value)}
-                      aria-label="Nazwa kontekstu"
+                      aria-label="Context name"
                     />
-                    <button type="submit">Dodaj</button>
+                    <button type="submit">Add</button>
                   </div>
                 </form>
               </div>
@@ -460,7 +460,7 @@ export function SettingsModal({
             {activeCategory === 'projekty' && (
               <div>
                 {projects.filter(p => p.archived).length === 0 && (
-                  <p className="empty-hint">Brak zarchiwizowanych projektów</p>
+                  <p className="empty-hint">No archived projects</p>
                 )}
                 {[...projects.filter(p => p.archived)]
                   .sort((a, b) => (b.archivedAt ?? '').localeCompare(a.archivedAt ?? ''))
@@ -471,7 +471,7 @@ export function SettingsModal({
                           <span className="settings-area-name">{project.name}</span>
                           {project.archivedAt && (
                             <span style={{ display: 'block', fontSize: '0.78em', opacity: 0.55, marginTop: '2px' }}>
-                              {new Date(project.archivedAt).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}
+                              {new Date(project.archivedAt).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}
                             </span>
                           )}
                         </div>
@@ -480,7 +480,7 @@ export function SettingsModal({
                           style={{ fontSize: '0.85em', flexShrink: 0 }}
                           onClick={() => onRestoreProject(project.id)}
                         >
-                          Przywróć
+                          Restore
                         </button>
                       </div>
                     </div>
@@ -496,17 +496,17 @@ export function SettingsModal({
                     className="sync-btn"
                     onClick={() => setShowTemplateForm(v => !v)}
                   >
-                    {showTemplateForm ? 'Anuluj' : '+ Nowy szablon'}
+                    {showTemplateForm ? 'Cancel' : '+ New template'}
                   </button>
                 </div>
 
                 {showTemplateForm && (
                   <form className="settings-template-form" onSubmit={handleSaveTemplate}>
                     <div className="form-group">
-                      <label>Nazwa szablonu</label>
+                      <label>Template name</label>
                       <input
                         type="text"
-                        placeholder="np. Praca głęboka"
+                        placeholder="e.g. Deep work"
                         value={tplName}
                         onChange={e => setTplName(e.target.value)}
                         required
@@ -516,7 +516,7 @@ export function SettingsModal({
 
                     {areas.length > 0 && (
                       <div className="agenda-filter-section">
-                        <span className="agenda-filter-label">Obszary</span>
+                        <span className="agenda-filter-label">Areas</span>
                         <div className="agenda-filter-checkboxes">
                           {areas.map(a => {
                             const active = tplAreaIds.includes(a.id);
@@ -550,7 +550,7 @@ export function SettingsModal({
 
                     {tplFilteredProjects.length > 0 && (
                       <div className="agenda-filter-section">
-                        <span className="agenda-filter-label">Projekty</span>
+                        <span className="agenda-filter-label">Projects</span>
                         <div className="agenda-filter-checkboxes">
                           {tplFilteredProjects.map(p => (
                             <button key={p.id} type="button"
@@ -564,7 +564,7 @@ export function SettingsModal({
 
                     {contexts.length > 0 && (
                       <div className="agenda-filter-section">
-                        <span className="agenda-filter-label">Konteksty</span>
+                        <span className="agenda-filter-label">Contexts</span>
                         <div className="agenda-filter-checkboxes">
                           {contexts.map(c => (
                             <button key={c.id} type="button"
@@ -593,14 +593,14 @@ export function SettingsModal({
                     </div>
 
                     <div style={{ marginTop: 12 }}>
-                      <button type="submit" className="btn-primary">Zapisz szablon</button>
+                      <button type="submit" className="btn-primary">Save template</button>
                     </div>
                   </form>
                 )}
 
                 <div className="settings-template-list">
                   {blockTemplates.length === 0 && !showTemplateForm && (
-                    <p className="empty-hint">Brak zapisanych szablonów</p>
+                    <p className="empty-hint">No saved templates</p>
                   )}
                   {blockTemplates.map(tpl => {
                     const tplAreas = areas.filter(a => tpl.areaIds.includes(a.id));
@@ -615,7 +615,7 @@ export function SettingsModal({
                             type="button"
                             className="delete-btn"
                             onClick={() => onDeleteBlockTemplate?.(tpl.id)}
-                            aria-label="Usuń"
+                            aria-label="Delete"
                           >✕</button>
                         </div>
                         <div className="settings-template-filter-chips">
@@ -638,7 +638,7 @@ export function SettingsModal({
                             ) : null;
                           })}
                           {tplAreas.length === 0 && tplLifters.length === 0 && tplProjects.length === 0 && tplCtxs.length === 0 && (tpl.effortLevels ?? []).length === 0 && (
-                            <span style={{ fontSize: 11, color: 'var(--text-faint)', fontStyle: 'italic' }}>brak filtrów</span>
+                            <span style={{ fontSize: 11, color: 'var(--text-faint)', fontStyle: 'italic' }}>no filters</span>
                           )}
                         </div>
                       </div>
@@ -652,7 +652,7 @@ export function SettingsModal({
               <div className="sync-section">
                 <label className="sync-label">Eksport / Import</label>
                 <p style={{ fontSize: '0.85em', opacity: 0.7, margin: '8px 0 16px' }}>
-                  Eksportuj dane do pliku JSON. Możesz je zaimportować na innym urządzeniu.
+                  Export your data to a JSON file. You can import it on another device.
                 </p>
 
                 <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -661,13 +661,13 @@ export function SettingsModal({
                     onClick={handleExport}
                     disabled={exporting}
                   >
-                    {exporting ? 'Eksportowanie…' : '📤 Eksportuj'}
+                    {exporting ? 'Exporting…' : '📤 Export'}
                   </button>
                   <button
                     className="sync-btn"
                     onClick={() => fileInputRef.current?.click()}
                   >
-                    📥 Importuj
+                    📥 Import
                   </button>
                   <input
                     ref={fileInputRef}
@@ -685,15 +685,15 @@ export function SettingsModal({
                       checked={!!exportPassword}
                       onChange={e => setExportPassword(e.target.checked ? ' ' : '')}
                     />
-                    Szyfruj plik hasłem (zalecane)
+                    Encrypt the file with a password (recommended)
                   </label>
                   {exportPassword && (
                     <input
                       type="password"
-                      placeholder="Hasło do pliku"
+                      placeholder="File password"
                       value={exportPassword.trim()}
                       onChange={e => setExportPassword(e.target.value)}
-                      aria-label="Hasło"
+                      aria-label="Password"
                       style={{ marginTop: '8px', width: '200px' }}
                     />
                   )}
@@ -713,14 +713,14 @@ export function SettingsModal({
                         style={{ fontSize: '0.9em' }}
                         onClick={handleRestoreAutoBackup}
                       >
-                        Przywróć
+                        Restore
                       </button>
                       <button
                         className="sync-btn"
                         style={{ fontSize: '0.9em', opacity: 0.7 }}
                         onClick={handleClearAutoBackup}
                       >
-                        Usuń
+                        Delete
                       </button>
                     </div>
                   </div>
@@ -751,26 +751,26 @@ export function SettingsModal({
                     }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '16px' }}>
                         <h3 style={{ margin: 0, fontSize: '14px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Import danych</h3>
-                        <button onClick={resetImport} aria-label="Zamknij" style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>✕</button>
+                        <button onClick={resetImport} aria-label="Close" style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>✕</button>
                       </div>
 
                       <p style={{ fontSize: '0.9em', opacity: 0.8, marginBottom: '12px' }}>
-                        Plik: {importFile.name}
+                        File: {importFile.name}
                       </p>
 
                       {importEncrypted && !importData && (
                         <div style={{ marginBottom: '16px' }}>
                           <label style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
                             <input type="checkbox" checked readOnly disabled />
-                            Plik jest zaszyfrowany
+                            The file is encrypted
                           </label>
                           <div style={{ display: 'flex', gap: '8px' }}>
                             <input
                               type="password"
-                              placeholder="Hasło"
+                              placeholder="Password"
                               value={importPassword}
                               onChange={e => setImportPassword(e.target.value)}
-                              aria-label="Hasło"
+                              aria-label="Password"
                               style={{ flex: 1 }}
                             />
                             <button className="sync-btn" onClick={handleDecryptImport}>
@@ -788,13 +788,13 @@ export function SettingsModal({
 
                           {importPreview && (
                             <div style={{ marginBottom: '16px', padding: '12px', background: 'var(--surface2)', borderRadius: '4px' }}>
-                              <p style={{ margin: '0 0 8px', fontWeight: 'bold' }}>Podgląd zmian:</p>
+                              <p style={{ margin: '0 0 8px', fontWeight: 'bold' }}>Preview of changes:</p>
                               <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '0.9em' }}>
-                                <li>Obszary: +{importPreview.areas.added} nowe, {importPreview.areas.updated} zmienione</li>
-                                <li>Podobszary: +{importPreview.lifters.added} nowe, {importPreview.lifters.updated} zmienione</li>
-                                <li>Projekty: +{importPreview.projects.added} nowe, {importPreview.projects.updated} zmienione</li>
-                                <li>Zadania: +{importPreview.tasks.added} nowe, {importPreview.tasks.updated} zmienione</li>
-                                <li>Konteksty: +{importPreview.contexts.added} nowe, {importPreview.contexts.updated} zmienione</li>
+                                <li>Areas: +{importPreview.areas.added} new, {importPreview.areas.updated} changed</li>
+                                <li>Podobszary: +{importPreview.lifters.added} new, {importPreview.lifters.updated} changed</li>
+                                <li>Projects: +{importPreview.projects.added} new, {importPreview.projects.updated} changed</li>
+                                <li>Tasks: +{importPreview.tasks.added} new, {importPreview.tasks.updated} changed</li>
+                                <li>Contexts: +{importPreview.contexts.added} new, {importPreview.contexts.updated} changed</li>
                               </ul>
                             </div>
                           )}
@@ -808,7 +808,7 @@ export function SettingsModal({
                                 checked={importMode === 'merge'}
                                 onChange={() => setImportMode('merge')}
                               />
-                              <span>Scal - dodaj nowe, zachowaj istniejące (bezpieczne)</span>
+                              <span>Merge — add new, keep existing (safe)</span>
                             </label>
                             <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
                               <input
@@ -817,7 +817,7 @@ export function SettingsModal({
                                 checked={importMode === 'replace'}
                                 onChange={() => setImportMode('replace')}
                               />
-                              <span>Nadpisz - usuń wszystko i wczytaj z pliku ⚠️</span>
+                              <span>Overwrite — delete everything and load from file ⚠️</span>
                             </label>
                           </div>
                         </>
@@ -829,14 +829,14 @@ export function SettingsModal({
 
                       <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
                         <button className="sync-btn" style={{ opacity: 0.7 }} onClick={resetImport}>
-                          Anuluj
+                          Cancel
                         </button>
                         <button
                           className="sync-btn"
                           onClick={handleExecuteImport}
                           disabled={!importData || importing}
                         >
-                          {importing ? 'Importowanie…' : 'Importuj'}
+                          {importing ? 'Importing…' : 'Import'}
                         </button>
                       </div>
                     </div>
@@ -848,38 +848,38 @@ export function SettingsModal({
               <div className="sync-section">
                 {!isCloudSchema() && (
                   <div style={{ marginBottom: '24px' }}>
-                    <p style={{ margin: '0 0 12px', fontSize: '0.85em', fontWeight: 'bold' }}>Włącz synchronizację</p>
+                    <p style={{ margin: '0 0 12px', fontSize: '0.85em', fontWeight: 'bold' }}>Enable sync</p>
                     <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                       <div style={{ flex: 1, minWidth: '200px', padding: '12px', background: 'rgba(75,90,75,0.08)', borderRadius: '6px', border: '1px solid rgba(75,90,75,0.2)' }}>
-                        <p style={{ margin: '0 0 6px', fontSize: '0.85em', fontWeight: 'bold' }}>Wyślij lokalne dane do chmury</p>
+                        <p style={{ margin: '0 0 6px', fontSize: '0.85em', fontWeight: 'bold' }}>Send local data to the cloud</p>
                         <p style={{ margin: '0 0 12px', fontSize: '0.82em', opacity: 0.8 }}>
-                          Zakładasz nową bazę w Dexie Cloud. Twoje lokalne dane zostaną tam przesłane.
+                          You're creating a new database in Dexie Cloud. Your local data will be uploaded there.
                         </p>
                         <button
                           className="sync-btn"
                           disabled={migrating}
                           onClick={async () => {
-                            if (!confirm('Aplikacja wykona migrację i przeładuje stronę.\n\nUWAGA: Wszelkie dane już istniejące w zdalnej bazie zostaną usunięte i zastąpione danymi lokalnymi.\n\nKontynuować?')) return;
+                            if (!confirm('The app will migrate and reload the page.\n\nWARNING: Any data already in the remote database will be deleted and replaced with your local data.\n\nContinue?')) return;
                             setMigrating(true);
                             await migrateToCloudSchema();
                           }}
                         >
-                          {migrating ? 'Migrowanie…' : 'Migruj i wyślij'}
+                          {migrating ? 'Migrating…' : 'Migrate and send'}
                         </button>
                       </div>
                       <div style={{ flex: 1, minWidth: '200px', padding: '12px', background: 'rgba(163,58,42,0.08)', borderRadius: '6px', border: '1px solid rgba(163,58,42,0.2)' }}>
-                        <p style={{ margin: '0 0 6px', fontSize: '0.85em', fontWeight: 'bold' }}>Pobierz dane z chmury</p>
+                        <p style={{ margin: '0 0 6px', fontSize: '0.85em', fontWeight: 'bold' }}>Download data from the cloud</p>
                         <p style={{ margin: '0 0 12px', fontSize: '0.82em', opacity: 0.8 }}>
-                          Podłączasz się do bazy, która już ma dane. Lokalne dane zostaną usunięte i zastąpione tymi z serwera.
+                          You're connecting to a database that already has data. Local data will be deleted and replaced with what's on the server.
                         </p>
                         <button
                           className="sync-btn"
                           onClick={async () => {
-                            if (!confirm('Lokalne dane zostaną usunięte i zastąpione danymi z chmury. Kontynuować?')) return;
+                            if (!confirm('Local data will be deleted and replaced with data from the cloud. Continue?')) return;
                             await connectToExistingCloud();
                           }}
                         >
-                          Połącz i zastąp
+                          Connect and replace
                         </button>
                       </div>
                     </div>
@@ -887,7 +887,7 @@ export function SettingsModal({
                 )}
                 <label className="sync-label">URL bazy Dexie Cloud</label>
                 <p style={{ fontSize: '0.85em', opacity: 0.7, margin: '8px 0 12px' }}>
-                  Pobierz URL z <a href="https://dexie.cloud" target="_blank" rel="noreferrer">dexie.cloud</a> po założeniu bazy danych.
+                  Get the URL from <a href="https://dexie.cloud" target="_blank" rel="noreferrer">dexie.cloud</a> after creating a database.
                 </p>
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' }}>
                   <input
@@ -899,7 +899,7 @@ export function SettingsModal({
                     style={{ flex: 1, minWidth: '200px' }}
                   />
                   <button className="sync-btn" onClick={handleSaveUrl}>
-                    Zapisz i przeładuj
+                    Save and reload
                   </button>
                 </div>
                 {urlError && <p style={{ color: '#a33a2a', fontSize: '0.85em', margin: '4px 0 0' }}>{urlError}</p>}
@@ -907,7 +907,7 @@ export function SettingsModal({
                 {cloudUrl && (
                   <>
                     <div style={{ marginTop: '24px', padding: '12px', background: 'rgba(75, 90, 75, 0.08)', borderRadius: '6px' }}>
-                      <p style={{ margin: '0 0 6px', fontSize: '0.85em', fontWeight: 'bold' }}>Status połączenia:</p>
+                      <p style={{ margin: '0 0 6px', fontSize: '0.85em', fontWeight: 'bold' }}>Connection status:</p>
                       {currentUser?.isLoggedIn ? (
                         <div>
                           <p style={{ margin: '0 0 10px', fontSize: '0.9em' }}>
@@ -936,12 +936,12 @@ export function SettingsModal({
                               style={{ flex: 1 }}
                             />
                             <button className="sync-btn" onClick={handleLogin}>
-                              Wyślij kod
+                              Send code
                             </button>
                           </div>
                         )}
                         {syncStatus === 'sending' && (
-                          <p style={{ fontSize: '0.9em', opacity: 0.7, marginTop: '8px' }}>Wysyłanie kodu…</p>
+                          <p style={{ fontSize: '0.9em', opacity: 0.7, marginTop: '8px' }}>Sending code…</p>
                         )}
                         {(syncStatus === 'awaiting-otp' || syncStatus === 'verifying') && (
                           <div style={{ marginTop: '8px' }}>
@@ -962,14 +962,14 @@ export function SettingsModal({
                                 onClick={handleVerifyOtp}
                                 disabled={syncStatus === 'verifying'}
                               >
-                                {syncStatus === 'verifying' ? 'Weryfikacja…' : 'Weryfikuj'}
+                                {syncStatus === 'verifying' ? 'Verifying…' : 'Weryfikuj'}
                               </button>
                             </div>
                             <button
                               style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.85em', marginTop: '6px', padding: 0 }}
                               onClick={() => { setSyncStatus('idle'); setSyncOtp(''); }}
                             >
-                              Wróć
+                              Back
                             </button>
                           </div>
                         )}

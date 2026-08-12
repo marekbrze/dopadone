@@ -32,9 +32,9 @@ export function ContextMenu({ x, y, onEdit, onArchive, onDelete, onClose }: Prop
 
   return createPortal(
     <div className="context-menu" style={{ left: x, top }}>
-      <button className="context-menu-item" onClick={onEdit}>Edytuj</button>
+      <button className="context-menu-item" onClick={onEdit}>Edit</button>
       {onArchive && <button className="context-menu-item" onClick={onArchive}>Archiwizuj</button>}
-      <button className="context-menu-item danger" onClick={onDelete}>Usuń</button>
+      <button className="context-menu-item danger" onClick={onDelete}>Delete</button>
     </div>,
     document.body
   );

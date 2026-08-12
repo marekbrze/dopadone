@@ -33,10 +33,10 @@ const AREA_SUGGESTIONS = [
 const DEFAULT_CONTEXTS = [
   { name: 'Telefon', icon: '📞' },
   { name: 'E-mail', icon: '✉️' },
-  { name: 'Wiadomość', icon: '💬' },
-  { name: 'Projektowanie', icon: '🎨' },
+  { name: 'Message', icon: '💬' },
+  { name: 'Projectowanie', icon: '🎨' },
   { name: 'Komputer', icon: '💻' },
-  { name: 'Na mieście', icon: '🏙️' },
+  { name: 'Out and about', icon: '🏙️' },
 ];
 
 const EMOJI_OPTIONS = ['📝', '🛒', '🔧', '📱', '🤝', '📚', '🏠', '🚗', '💡', '⚡', '🎯', '🌿'];
@@ -44,9 +44,9 @@ const EMOJI_OPTIONS = ['📝', '🛒', '🔧', '📱', '🤝', '📚', '🏠', '
 const STEPS: Step[] = ['welcome', 'areas', 'contexts', 'project'];
 const STEP_LABELS: Record<Step, string> = {
   welcome: 'Powitanie',
-  areas: 'Obszary',
-  contexts: 'Konteksty',
-  project: 'Projekt',
+  areas: 'Areas',
+  contexts: 'Contexts',
+  project: 'Project',
 };
 
 export function OnboardingWizard({ onComplete, onSkip }: Props) {
@@ -148,21 +148,21 @@ export function OnboardingWizard({ onComplete, onSkip }: Props) {
             <div className="onboarding-wordmark">Dopadone</div>
             <div>
               <div className="onboarding-tagline">
-                Twoje obszary życia.<br />
-                Twoje projekty.<br />
-                <strong>Twoje zadania.</strong>
+                Your life areas.<br />
+                Your projects.<br />
+                <strong>Your tasks.</strong>
               </div>
             </div>
-            <div className="onboarding-hierarchy" aria-label="Struktura: Obszary, Projekty, Zadania">
-              <span>Obszary</span>
+            <div className="onboarding-hierarchy" aria-label="Struktura: Areas, Projects, Tasks">
+              <span>Areas</span>
               <span className="sep">→</span>
-              <span>Projekty</span>
+              <span>Projects</span>
               <span className="sep">→</span>
-              <span>Zadania</span>
+              <span>Tasks</span>
             </div>
             <div className="onboarding-nav">
               <button className="onboarding-skip-link" onClick={onSkip} type="button">
-                Pomiń konfigurację
+                Skip setup
               </button>
               <button className="onboarding-cta" onClick={goNext} type="button" autoFocus>
                 Zaczynamy →
@@ -181,12 +181,12 @@ export function OnboardingWizard({ onComplete, onSkip }: Props) {
               </div>
             </div>
             <div>
-              <div className="onboarding-title" id="onboarding-title">Wybierz swoje obszary życia</div>
+              <div className="onboarding-title" id="onboarding-title">Choose your life areas</div>
               <div className="onboarding-subtitle">
-                Obszary to bardzo wysokopoziomowe kategorie do rozdzielania planowania, np. Dom, Praca, Osobiste. Nie chodzi o szczegóły, tylko o główne sfery życia.
+                Areas are very high-level categories for splitting up planning, e.g. Home, Work, Personal. They're not about details, just the main spheres of life.
               </div>
             </div>
-            <div className="area-chips" role="group" aria-label="Sugestie obszarów">
+            <div className="area-chips" role="group" aria-label="Area suggestions">
               {AREA_SUGGESTIONS.map(area => {
                 const isSelected = selectedAreas.has(area.name);
                 return (
@@ -216,7 +216,7 @@ export function OnboardingWizard({ onComplete, onSkip }: Props) {
                   style={{ borderColor: area.color, background: `${area.color}18` }}
                   onClick={() => removeCustomArea(area.name)}
                   aria-pressed={true}
-                  title="Kliknij, aby usunąć"
+                  title="Click to remove"
                 >
                   {area.name} ×
                 </button>
@@ -229,14 +229,14 @@ export function OnboardingWizard({ onComplete, onSkip }: Props) {
                   value={customAreaInput}
                   onChange={e => setCustomAreaInput(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addCustomArea(); } }}
-                  placeholder="Dodaj własny obszar..."
+                  placeholder="Add your own area..."
                   maxLength={40}
                 />
-                <button type="button" className="onboarding-add-btn" onClick={addCustomArea} aria-label="Dodaj obszar">+</button>
+                <button type="button" className="onboarding-add-btn" onClick={addCustomArea} aria-label="Add area">+</button>
               </div>
               <div className="onboarding-swatch-row">
-                <span className="color-swatch-label">Kolor:</span>
-                <div className="color-swatches" role="group" aria-label="Wybierz kolor">
+                <span className="color-swatch-label">Color:</span>
+                <div className="color-swatches" role="group" aria-label="Choose a color">
                   {AREA_PALETTE.map(color => (
                     <button
                       key={color}
@@ -252,16 +252,16 @@ export function OnboardingWizard({ onComplete, onSkip }: Props) {
               </div>
             </div>
             <div className="onboarding-nav">
-              <button className="onboarding-back" onClick={goBack} type="button">← Wróć</button>
+              <button className="onboarding-back" onClick={goBack} type="button">← Back</button>
               <div className="onboarding-nav-right">
-                <button className="onboarding-skip-link" onClick={onSkip} type="button">Pomiń konfigurację</button>
+                <button className="onboarding-skip-link" onClick={onSkip} type="button">Skip setup</button>
                 <button
                   className="onboarding-cta"
                   onClick={goNext}
                   type="button"
                   disabled={totalAreaCount === 0}
                 >
-                  Dalej →
+                  Next →
                 </button>
               </div>
             </div>
@@ -278,10 +278,10 @@ export function OnboardingWizard({ onComplete, onSkip }: Props) {
               </div>
             </div>
             <div>
-              <div className="onboarding-title" id="onboarding-title">Konteksty zadań</div>
-              <div className="onboarding-subtitle">Konteksty pomagają grupować zadania według miejsca lub narzędzia. Odznacz te, których nie potrzebujesz.</div>
+              <div className="onboarding-title" id="onboarding-title">Task contexts</div>
+              <div className="onboarding-subtitle">Contexts help group tasks by place or tool. Deselect the ones you don't need.</div>
             </div>
-            <div className="context-chips" role="group" aria-label="Konteksty">
+            <div className="context-chips" role="group" aria-label="Contexts">
               {DEFAULT_CONTEXTS.map(ctx => {
                 const isSelected = selectedContexts.has(ctx.name);
                 return (
@@ -310,7 +310,7 @@ export function OnboardingWizard({ onComplete, onSkip }: Props) {
                   className="context-chip selected"
                   onClick={() => removeCustomContext(ctx.name)}
                   aria-pressed={true}
-                  title="Kliknij, aby usunąć"
+                  title="Click to remove"
                 >
                   <span className="context-check">✓</span>
                   <span>{ctx.icon}</span>
@@ -325,10 +325,10 @@ export function OnboardingWizard({ onComplete, onSkip }: Props) {
                   value={customContextInput}
                   onChange={e => setCustomContextInput(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addCustomContext(); } }}
-                  placeholder="Dodaj własny kontekst..."
+                  placeholder="Add your own context..."
                   maxLength={30}
                 />
-                <button type="button" className="onboarding-add-btn" onClick={addCustomContext} aria-label="Dodaj kontekst">+</button>
+                <button type="button" className="onboarding-add-btn" onClick={addCustomContext} aria-label="Add context">+</button>
               </div>
               <div className="onboarding-swatch-row">
                 <span className="color-swatch-label">Emoji:</span>
@@ -349,10 +349,10 @@ export function OnboardingWizard({ onComplete, onSkip }: Props) {
               </div>
             </div>
             <div className="onboarding-nav">
-              <button className="onboarding-back" onClick={goBack} type="button">← Wróć</button>
+              <button className="onboarding-back" onClick={goBack} type="button">← Back</button>
               <div className="onboarding-nav-right">
-                <button className="onboarding-skip-link" onClick={onSkip} type="button">Pomiń konfigurację</button>
-                <button className="onboarding-cta" onClick={goNext} type="button">Dalej →</button>
+                <button className="onboarding-skip-link" onClick={onSkip} type="button">Skip setup</button>
+                <button className="onboarding-cta" onClick={goNext} type="button">Next →</button>
               </div>
             </div>
           </div>
@@ -369,10 +369,10 @@ export function OnboardingWizard({ onComplete, onSkip }: Props) {
             </div>
             <div>
               <div className="onboarding-title" id="onboarding-title">Zacznij od jednego projektu</div>
-              <div className="onboarding-subtitle">Projekt to konkretne przedsięwzięcie z planowanym końcem. Możesz pominąć ten krok.</div>
+              <div className="onboarding-subtitle">A project is a specific undertaking with a planned end. You can skip this step.</div>
             </div>
             <div className="onboarding-field">
-              <label htmlFor="ob-project-area">Obszar</label>
+              <label htmlFor="ob-project-area">Area</label>
               <select
                 id="ob-project-area"
                 value={projectAreaName}
@@ -384,23 +384,23 @@ export function OnboardingWizard({ onComplete, onSkip }: Props) {
               </select>
             </div>
             <div className="onboarding-field">
-              <label htmlFor="ob-project-name">Nazwa projektu</label>
+              <label htmlFor="ob-project-name">Name projektu</label>
               <input
                 id="ob-project-name"
                 type="text"
                 value={projectName}
                 onChange={e => setProjectName(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); handleComplete(); } }}
-                placeholder="np. Remont łazienki, Prezentacja Q3"
+                placeholder="e.g. Bathroom renovation, Q3 presentation"
                 maxLength={80}
                 autoFocus
               />
             </div>
             <div className="onboarding-nav">
-              <button className="onboarding-back" onClick={goBack} type="button">← Wróć</button>
+              <button className="onboarding-back" onClick={goBack} type="button">← Back</button>
               <div className="onboarding-nav-right">
                 <button className="onboarding-skip-link" onClick={handleComplete} type="button">
-                  Pomiń ten krok
+                  Skip this step
                 </button>
                 <button
                   className="onboarding-cta"
@@ -408,7 +408,7 @@ export function OnboardingWizard({ onComplete, onSkip }: Props) {
                   type="button"
                   disabled={!projectName.trim()}
                 >
-                  Gotowe →
+                  Done →
                 </button>
               </div>
             </div>
@@ -428,11 +428,11 @@ interface TourStep {
 }
 
 const TOUR_STEPS: TourStep[] = [
-  { selector: '[data-tour="inbox"]', text: 'Zadania bez przypisanego projektu lądują tutaj. Dobry punkt startowy każdego dnia.' },
-  { selector: '[data-tour="today"]', text: 'Podgląd pracy: zadania zaplanowane na dziś i bloki czasowe.' },
-  { selector: '[data-tour="agenda"]', text: 'Planowanie dni: rozkładasz zadania i bloki na kolejne tygodnie.' },
-  { selector: '[data-tour="plan"]', text: 'Tu organizujesz obszary, projekty i zadania w hierarchii.' },
-  { selector: '[data-tour="settings"]', text: 'Ustawienia: zarządzaj obszarami, kontekstami, kopiami zapasowymi i synchronizacją.' },
+  { selector: '[data-tour="inbox"]', text: 'Tasks without an assigned project land here. A good starting point for each day.' },
+  { selector: '[data-tour="today"]', text: 'An overview of your work: tasks scheduled for today and time blocks.' },
+  { selector: '[data-tour="agenda"]', text: 'Planning your days: lay out tasks and blocks across upcoming weeks.' },
+  { selector: '[data-tour="plan"]', text: 'Here you organize areas, projects, and tasks in a hierarchy.' },
+  { selector: '[data-tour="settings"]', text: 'Settings: manage areas, contexts, backups, and sync.' },
 ];
 
 interface SpotlightProps {
@@ -476,9 +476,9 @@ export function SpotlightTour({ onDone }: SpotlightProps) {
       <div className="tour-tooltip" style={tooltipStyle} role="tooltip">
         <div className="tour-tooltip-text">{currentStep.text}</div>
         <div className="tour-tooltip-nav">
-          <button className="tour-close" onClick={onDone} type="button">Pomiń tour</button>
+          <button className="tour-close" onClick={onDone} type="button">Skip tour</button>
           <button className="tour-next" onClick={handleNext} type="button">
-            {isLast ? 'Rozumiem ✓' : 'Dalej →'}
+            {isLast ? 'Rozumiem ✓' : 'Next →'}
           </button>
         </div>
       </div>

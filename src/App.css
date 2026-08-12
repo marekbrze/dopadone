@@ -5043,7 +5043,7 @@ body {
   }
   .today-mobile-agenda-btn:hover { color: var(--text); }
 
-  /* Body – pionowy układ, ukryj sidebar */
+  /* Body – vertical layout, hide sidebar */
   .today-body { flex-direction: column; }
 
   .today-agenda {
@@ -5092,20 +5092,20 @@ body {
   }
   .today-agenda-mobile-close button:hover { color: var(--text); }
 
-  /* Ukryj desktop heading gdy drawer otwarty (mobile-close go zastępuje) */
+  /* Hide desktop heading when drawer is open (mobile-close replaces it) */
   .today-agenda.mobile-open .today-agenda-heading { display: none; }
 
-  /* Ukryj handle resize na mobile */
+  /* Hide handle resize na mobile */
   .today-agenda-resize-handle { display: none; }
 
-  /* Active panel – pełna szerokość */
+  /* Active panel – full width */
   .today-active-panel {
     flex: 1;
     min-height: 0;
   }
   .today-active-header { padding: 14px 20px 12px; }
 
-  /* Task detail panel – pełna szerokość */
+  /* Task detail panel – full width */
   .today-body .task-detail-panel { width: 100%; }
 }
 

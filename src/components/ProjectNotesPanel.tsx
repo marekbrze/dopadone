@@ -120,7 +120,7 @@ export function ProjectNotesPanel({ notes, onCreate, onUpdate, onDelete }: Props
         </div>
         <div className="notes-list-items">
           {sortedNotes.length === 0 && (
-            <p className="notes-list-empty">Brak notatek</p>
+            <p className="notes-list-empty">None notatek</p>
           )}
           {sortedNotes.map(note => (
             <button
@@ -139,7 +139,7 @@ export function ProjectNotesPanel({ notes, onCreate, onUpdate, onDelete }: Props
       <div className="notes-feed-wrap">
         <div className="notes-feed" ref={feedRef}>
           {sortedNotes.length === 0 && (
-            <p className="notes-feed-empty">Dodaj pierwszą notatkę poniżej</p>
+            <p className="notes-feed-empty">Add your first note below</p>
           )}
           {sortedNotes.map(note => (
             <div
@@ -154,13 +154,13 @@ export function ProjectNotesPanel({ notes, onCreate, onUpdate, onDelete }: Props
               <div className="note-card-actions">
                 {editingNoteId !== note.id && (
                   <>
-                    <button className="note-action-btn" onClick={() => startEdit(note)} title="Edytuj">
+                    <button className="note-action-btn" onClick={() => startEdit(note)} title="Edit">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                         <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                       </svg>
                     </button>
-                    <button className="note-action-btn note-delete-btn" onClick={() => onDelete(note.id)} title="Usuń">
+                    <button className="note-action-btn note-delete-btn" onClick={() => onDelete(note.id)} title="Delete">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="3 6 5 6 21 6"/>
                         <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
@@ -176,7 +176,7 @@ export function ProjectNotesPanel({ notes, onCreate, onUpdate, onDelete }: Props
                   {editingNoteId === note.id ? (
                     <input
                       className="note-edit-title"
-                      placeholder="Tytuł (opcjonalny)"
+                      placeholder="Title (opcjonalny)"
                       value={editTitle}
                       onChange={e => setEditTitle(e.target.value)}
                     />
@@ -195,8 +195,8 @@ export function ProjectNotesPanel({ notes, onCreate, onUpdate, onDelete }: Props
                     autoFocus
                   />
                   <div className="note-edit-actions">
-                    <button className="note-save-btn" onClick={() => saveEdit(note.id)}>Zapisz</button>
-                    <button className="note-cancel-btn" onClick={cancelEdit}>Anuluj</button>
+                    <button className="note-save-btn" onClick={() => saveEdit(note.id)}>Save</button>
+                    <button className="note-cancel-btn" onClick={cancelEdit}>Cancel</button>
                   </div>
                 </div>
               ) : (
@@ -206,7 +206,7 @@ export function ProjectNotesPanel({ notes, onCreate, onUpdate, onDelete }: Props
               )}
 
               <div className="note-meta">
-                {new Date(note.updatedAt).toLocaleDateString('pl-PL', {
+                {new Date(note.updatedAt).toLocaleDateString('en-US', {
                   day: 'numeric', month: 'short', year: 'numeric',
                   hour: '2-digit', minute: '2-digit',
                 })}
@@ -220,7 +220,7 @@ export function ProjectNotesPanel({ notes, onCreate, onUpdate, onDelete }: Props
           <div className="notes-composer-card">
             <input
               className="composer-title-input"
-              placeholder="Tytuł (opcjonalny)"
+              placeholder="Title (opcjonalny)"
               value={composerTitle}
               onChange={e => setComposerTitle(e.target.value)}
               onFocus={() => setComposerFocused(true)}
@@ -229,7 +229,7 @@ export function ProjectNotesPanel({ notes, onCreate, onUpdate, onDelete }: Props
             <div className="composer-divider" />
             <textarea
               className="composer-textarea"
-              placeholder="Napisz notatkę…"
+              placeholder="Write a note…"
               value={composerContent}
               onChange={e => {
                 setComposerContent(e.target.value);
@@ -242,12 +242,12 @@ export function ProjectNotesPanel({ notes, onCreate, onUpdate, onDelete }: Props
               rows={2}
             />
             <div className="composer-footer">
-              <span className="composer-hint">Enter ↵ wyślij · Shift+Enter nowa linia</span>
+              <span className="composer-hint">Enter ↵ send · Shift+Enter new line</span>
               <button
                 className="composer-send-btn"
                 onClick={submitComposer}
                 disabled={!composerContent.trim()}
-              >Dodaj →</button>
+              >Add →</button>
             </div>
           </div>
         </div>

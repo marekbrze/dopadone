@@ -6,36 +6,36 @@ product
 
 ## Users
 
-Osoby zarządzające wieloma sferami życia — praca, dom, zdrowie, finanse — z jednego miejsca. Nie freelancerzy ani menedżerowie zespołów, ale ludzie organizujący swój osobisty ekosystem zadań i projektów. Korzystają w różnych kontekstach w ciągu dnia: rano planują, w drodze przeglądają, wieczorem podsumowują.
+People managing many spheres of life — work, home, health, finances — from one place. Not freelancers or team managers, but people organizing their personal ecosystem of tasks and projects. They use it in different contexts throughout the day: planning in the morning, reviewing on the go, summarizing in the evening.
 
 ## Product Purpose
 
-Dopadone to osobiste narzędzie do zarządzania zadaniami i projektami oparte na metodologii GTD. Pomaga organizować pracę w hierarchii obszarów, projektów i zadań z widokami dostosowanymi do różnych faz pracy (planowanie, wykonanie, przegląd). Domyślnie lokalne — dane przechowywane w IndexedDB, bez konta i chmury. Opcjonalna synchronizacja przez Dexie Cloud.
+Dopadone is a personal task and project management tool built on the GTD methodology. It helps organize work in a hierarchy of areas, projects, and tasks with views tailored to different phases of work (planning, execution, review). Local-first by default — data stored in IndexedDB, with no account and no cloud. Optional sync via Dexie Cloud.
 
-Sukces = użytkownik czuje spokój i kontrolę nad swoim dniem, a nie przytłoczenie ilością zadań.
+Success = the user feels calm and in control of their day, rather than overwhelmed by the number of tasks.
 
 ## Brand Personality
 
-Spokojny, ciepły, precyzyjny.
+Calm, warm, precise.
 
-Głos: cichy, pewny siebie, nie krzyczy, nie afiszuje się. Jak dobrze zorganizowany zeszyt — ciepły w dotyku, precyzyjny w strukturze. Nie "smart" ani "AI-powered", po prostu solidne narzędzie.
+Voice: quiet, confident, doesn't shout, doesn't show off. Like a well-organized notebook — warm to the touch, precise in structure. Not "smart" or "AI-powered", just a solid tool.
 
-Emocje: spokój, poczucie kontroli, zaufanie. Nie ekscytacja, nie FOMO, nie gamifikacja.
+Emotions: calm, a sense of control, trust. Not excitement, not FOMO, not gamification.
 
 ## Anti-references
 
-- **SaaS dashboardy** — Todoist, Asana, Monday: nadmiar ikon, gradienty, ciemne sidebar-y, corporate feel, everywhere-onboarding
-- **Korporacyjni project managerowie** — Jira, ClickUp: complexity-overload, dziesiątki pól, konfiguracja nad funkcją
-- **Gamifikacja** — Habitica, Forest: odznaki, punkty, streaki, social features
+- **SaaS dashboards** — Todoist, Asana, Monday: icon overload, gradients, dark sidebars, corporate feel, everywhere-onboarding
+- **Corporate project managers** — Jira, ClickUp: complexity overload, dozens of fields, configuration over function
+- **Gamification** — Habitica, Forest: badges, points, streaks, social features
 
 ## Design Principles
 
-1. **Papier, nie piksele** — ciepła paleta, dotykalna tekstura, fizyczna metafora. Interfejs jak zeszyt, nie dashboard.
-2. **Cisza jest cechą** — spokojne tempo, zero animacji rozpraszaczy, odstępy oddychające. Mniej = więcej kontekstu.
-3. **Precyzja w detalach** — każdy piksel celowy, każda akcja ma jasny rezultat. Brak dekoracji dla dekoracji.
-4. **Lokalność = zaufanie** — brak chmury jako domyśl, brak konta, dane są u Ciebie. UI komunikuje prywatność, nie reklamuje featurów.
-5. **Struktura nad features** — hierarchia obszarów/projektów/zadań jest rdzeniem. Widoki serwują właściwą informację w właściwym momencie.
+1. **Paper, not pixels** — warm palette, tactile texture, physical metaphor. An interface like a notebook, not a dashboard.
+2. **Silence is a feature** — calm pace, zero distracting animations, breathing whitespace. Less = more context.
+3. **Precision in details** — every pixel intentional, every action has a clear result. No decoration for decoration's sake.
+4. **Local-first = trust** — no cloud by default, no account, your data stays with you. The UI communicates privacy, doesn't advertise features.
+5. **Structure over features** — the hierarchy of areas/projects/tasks is the core. Views serve the right information at the right moment.
 
 ## Accessibility & Inclusion
 
-WCAG AA. Kontrast 4.5:1 minimum, semantyczny HTML, nawigacja klawiaturą, screen reader support. Respect `prefers-reduced-motion`.
+WCAG AA. Contrast 4.5:1 minimum, semantic HTML, keyboard navigation, screen reader support. Respect `prefers-reduced-motion`.

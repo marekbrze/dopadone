@@ -29,17 +29,17 @@ export function AmbientSoundWidget() {
         ref={btnRef}
         className={`ambient-btn${isPlaying ? ' ambient-btn--playing' : ''}`}
         onClick={() => setOpen(o => !o)}
-        aria-label="Dźwięki skupienia"
+        aria-label="Focus sounds"
         aria-expanded={open}
         aria-haspopup="true"
-        title="Dźwięki skupienia"
+        title="Focus sounds"
       >
         <span className="ambient-btn-icon">♪</span>
-        <span className="ambient-btn-label">Dźwięki</span>
+        <span className="ambient-btn-label">Sounds</span>
       </button>
 
       {open && (
-        <div className="ambient-panel" ref={panelRef} role="dialog" aria-label="Dźwięki skupienia">
+        <div className="ambient-panel" ref={panelRef} role="dialog" aria-label="Focus sounds">
           <div className="ambient-sound-list">
             {SOUNDS.map(sound => (
               <button
@@ -54,7 +54,7 @@ export function AmbientSoundWidget() {
           </div>
 
           <div className="ambient-volume">
-            <span className="ambient-volume-label">Głośność</span>
+            <span className="ambient-volume-label">Volume</span>
             <input
               type="range"
               className="ambient-volume-slider"
@@ -63,7 +63,7 @@ export function AmbientSoundWidget() {
               step={0.01}
               value={volume}
               onChange={e => setVolume(Number(e.target.value))}
-              aria-label="Głośność"
+              aria-label="Volume"
             />
           </div>
 

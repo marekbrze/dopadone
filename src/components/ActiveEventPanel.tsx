@@ -110,7 +110,7 @@ export function ActiveEventPanel({
             <div className="event-add-task-row">
               <input
                 className="event-add-task-input"
-                placeholder="Dodaj action point…"
+                placeholder="Add action point…"
                 value={newTaskName}
                 onChange={e => setNewTaskName(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') handleAddTask(); }}
@@ -135,7 +135,7 @@ export function ActiveEventPanel({
             />
           ) : (
             <div className="active-event-no-project">
-              Brak przypisanego projektu — notatki niedostępne
+              No project assigned — notes unavailable
             </div>
           )}
         </div>

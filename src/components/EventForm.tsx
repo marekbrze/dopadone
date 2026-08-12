@@ -150,7 +150,7 @@ export function EventForm(props: Props) {
 
   const renderProjectPicker = () => (
     <div className="form-group">
-      <label>Projekt</label>
+      <label>Project</label>
       <EventProjectPicker
         projects={props.projects}
         selectedProjectId={projectId}
@@ -175,7 +175,7 @@ export function EventForm(props: Props) {
           </div>
 
           <div className="event-detail-row">
-            <label className="event-detail-label">Cały dzień</label>
+            <label className="event-detail-label">All day</label>
             <button
               className={`event-detail-toggle${allDay ? ' active' : ''}`}
               onClick={() => {
@@ -248,8 +248,8 @@ export function EventForm(props: Props) {
                     setEndDate(null);
                     ep.onUpdate({ endDate: null });
                   }}
-                  title="Usuń datę końcową"
-                  aria-label="Wyczyść datę"
+                  title="Clear end date"
+                  aria-label="Clear date"
                 >×</button>
               )}
             </div>
@@ -272,7 +272,7 @@ export function EventForm(props: Props) {
               checked={allDay}
               onChange={e => setAllDay(e.target.checked)}
             />
-            Cały dzień
+            All day
           </label>
         </div>
 
@@ -311,8 +311,8 @@ export function EventForm(props: Props) {
                 type="button"
                 className="event-detail-clear-btn"
                 onClick={() => setEndDate(null)}
-                title="Usuń datę końcową"
-                aria-label="Wyczyść datę"
+                title="Clear end date"
+                aria-label="Clear date"
               >×</button>
             )}
           </div>
@@ -348,10 +348,10 @@ export function EventForm(props: Props) {
               <div className="event-add-task-row">
                 <input
                   className="event-add-task-input"
-                  placeholder="Dodaj action point…"
+                  placeholder="Add action point…"
                   value={newTaskName}
                   onChange={e => setNewTaskName(e.target.value)}
-                  aria-label="Nowy punkt"
+                  aria-label="New punkt"
                   onKeyDown={e => {
                     if (e.key === 'Enter') { handleAddInlineTask(); }
                   }}
@@ -389,7 +389,7 @@ export function EventForm(props: Props) {
         open={accordionOpen}
         onToggle={e => setAccordionOpen((e.target as HTMLDetailsElement).open)}
       >
-        <summary>Taski i notatki</summary>
+        <summary>Tasks and notes</summary>
 
         <div className="event-action-points">
           {initialTasks.map((name, i) => (
@@ -399,17 +399,17 @@ export function EventForm(props: Props) {
                 type="button"
                 className="event-detail-clear-btn"
                 onClick={() => handleRemoveInitialTask(i)}
-                aria-label="Usuń zadanie"
+                aria-label="Delete task"
               >×</button>
             </div>
           ))}
           <div className="event-add-task-row">
             <input
               className="event-add-task-input"
-              placeholder="Dodaj action point…"
+              placeholder="Add action point…"
               value={newTaskName}
               onChange={e => setNewTaskName(e.target.value)}
-              aria-label="Nowy punkt"
+              aria-label="New punkt"
               onKeyDown={e => {
                 if (e.key === 'Enter') { e.preventDefault(); handleAddInitialTask(); }
               }}
@@ -463,7 +463,7 @@ export function EventForm(props: Props) {
 
         <div className="event-detail-section">
           <div className="event-detail-row">
-            <label className="event-detail-label">Projekt</label>
+            <label className="event-detail-label">Project</label>
             <EventProjectPicker
               projects={props.projects}
               selectedProjectId={projectId ?? null}
@@ -490,7 +490,7 @@ export function EventForm(props: Props) {
 
         <div className="event-detail-footer">
           <button className="event-delete-btn" onClick={(props as EditInlineProps).onDelete}>
-            Usuń wydarzenie
+            Delete event
           </button>
         </div>
       </div>
@@ -500,13 +500,13 @@ export function EventForm(props: Props) {
   return (
     <form onSubmit={handleSubmit} className="modal-body">
       <div className="form-group">
-        <label>Tytuł</label>
+        <label>Title</label>
         <input
           ref={titleRef}
           type="text"
           value={title}
           onChange={e => setTitle(e.target.value)}
-          placeholder="np. Spotkanie z zespołem"
+          placeholder="e.g. Team meeting"
           required
         />
       </div>
@@ -522,11 +522,11 @@ export function EventForm(props: Props) {
             className="delete-task-btn"
             onClick={(props as EditModalProps).onDelete}
           >
-            Usuń
+            Delete
           </button>
         )}
         <button type="submit" className="btn-primary">
-          {isEdit ? 'Zapisz' : 'Dodaj'}
+          {isEdit ? 'Save' : 'Add'}
         </button>
       </div>
     </form>
@@ -535,7 +535,7 @@ export function EventForm(props: Props) {
 
 export function EventFormModal(props: Omit<CreateProps, 'presentation'> | (Omit<EditModalProps, 'presentation'>)) {
   const isEdit = props.mode === 'edit';
-  const headerTitle = isEdit ? 'Edytuj wydarzenie' : 'Nowe wydarzenie';
+  const headerTitle = isEdit ? 'Edit event' : 'New event';
   const onClose = props.onClose ?? (() => {});
 
   return (
@@ -543,7 +543,7 @@ export function EventFormModal(props: Omit<CreateProps, 'presentation'> | (Omit<
       <div className="modal" role="dialog" aria-modal="true" onClick={e => e.stopPropagation()} style={{ maxWidth: 420, maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
         <div className="modal-header">
           <h2>{headerTitle}</h2>
-          <button className="modal-close" onClick={onClose} aria-label="Zamknij">✕</button>
+          <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
         </div>
         {props.mode === 'create' ? (
           <EventForm {...props} presentation="modal" />

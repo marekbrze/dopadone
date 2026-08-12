@@ -51,16 +51,16 @@ export function MoveProjectModal({ projectAreaId, areas, lifters, onMove, onClos
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
-        <h3>Przenieś do obszaru</h3>
+        <h3>Move do obszaru</h3>
         <form onSubmit={handleSubmit}>
           <div className="move-project-field">
-            <label>Obszar docelowy</label>
+            <label>Area docelowy</label>
             <select
               value={selectedAreaId}
               onChange={e => setSelectedAreaId(e.target.value)}
               autoFocus
             >
-              <option value="">Wybierz obszar</option>
+              <option value="">Choose an area</option>
               {filteredAreas.map(a => (
                 <option key={a.id} value={a.id}>{a.name}</option>
               ))}
@@ -76,7 +76,7 @@ export function MoveProjectModal({ projectAreaId, areas, lifters, onMove, onClos
                     value={selectedLifterId}
                     onChange={e => setSelectedLifterId(e.target.value)}
                   >
-                    <option value="">Wybierz podobszar</option>
+                    <option value="">Choose a subarea</option>
                     {filteredLifters.map(l => (
                       <option key={l.id} value={l.id}>{l.name}</option>
                     ))}
@@ -85,13 +85,13 @@ export function MoveProjectModal({ projectAreaId, areas, lifters, onMove, onClos
                     type="button"
                     className="move-project-new-btn"
                     onClick={() => setIsCreatingLifter(true)}
-                  >+ Nowy</button>
+                  >+ New</button>
                 </div>
               ) : (
                 <div className="move-project-lifter-row">
                   <input
                     type="text"
-                    placeholder="Nazwa nowego podobszaru"
+                    placeholder="Name nowego podobszaru"
                     value={newLifterName}
                     onChange={e => setNewLifterName(e.target.value)}
                     autoFocus
@@ -107,8 +107,8 @@ export function MoveProjectModal({ projectAreaId, areas, lifters, onMove, onClos
           )}
 
           <div className="modal-actions">
-            <button type="submit" disabled={!canSubmit}>Przenieś</button>
-            <button type="button" className="cancel" onClick={onClose}>Anuluj</button>
+            <button type="submit" disabled={!canSubmit}>Move</button>
+            <button type="button" className="cancel" onClick={onClose}>Cancel</button>
           </div>
         </form>
       </div>

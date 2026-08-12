@@ -58,8 +58,8 @@ export function InboxView({ tasks, projects, areas, lifters, contexts, onAddTask
       <div className={`inbox-main${selectedTask ? ' panel-open' : ''}`}>
         <div className="inbox-header">
           <h1 className="inbox-title">Inbox</h1>
-          <span className="inbox-count">{undone.length} {undone.length === 1 ? 'zadanie' : undone.length < 5 ? 'zadania' : 'zadań'}</span>
-          <button className="inbox-import-btn" onClick={onOpenImport} title="Importuj listę zadań (Cmd+Shift+I)">Importuj</button>
+          <span className="inbox-count">{undone.length} {undone.length === 1 ? 'task' : 'tasks'}</span>
+          <button className="inbox-import-btn" onClick={onOpenImport} title="Import a task list (Cmd+Shift+I)">Import</button>
         </div>
 
         <div className="inbox-add-row">
@@ -67,19 +67,19 @@ export function InboxView({ tasks, projects, areas, lifters, contexts, onAddTask
             ref={inputRef}
             type="text"
             className="inbox-add-input"
-            placeholder="Dodaj zadanie do Inboxu..."
+            placeholder="Add a task to Inbox..."
             value={newTaskName}
             onChange={e => setNewTaskName(e.target.value)}
-            aria-label="Nowe zadanie"
+            aria-label="New task"
             onKeyDown={e => { if (e.key === 'Enter') handleAdd(); }}
             autoFocus
           />
-          <button className="inbox-add-btn" onClick={handleAdd} disabled={!newTaskName.trim()}>Dodaj</button>
+          <button className="inbox-add-btn" onClick={handleAdd} disabled={!newTaskName.trim()}>Add</button>
         </div>
 
         <div className="inbox-list">
           {undone.length === 0 && (
-            <p className="inbox-empty">Inbox pusty. Dodaj zadania powyżej lub skrótem Cmd+Shift+Spacja</p>
+            <p className="inbox-empty">Inbox is empty. Add tasks above or press Cmd+Shift+Space</p>
           )}
           {undone.map(task => (
             <InboxTaskRow
@@ -104,7 +104,7 @@ export function InboxView({ tasks, projects, areas, lifters, contexts, onAddTask
               className="inbox-done-toggle"
               onClick={() => setShowDone(v => !v)}
             >
-              {showDone ? '▾' : '▸'} Ukończone ({done.length})
+              {showDone ? '▾' : '▸'} Completed ({done.length})
             </button>
             {showDone && (
               <div className="inbox-list inbox-list-done">
@@ -146,7 +146,7 @@ export function InboxView({ tasks, projects, areas, lifters, contexts, onAddTask
       {assignConfirm && (
         <ConfirmModal
           title="Konflikt dat"
-          message={`Data zakończenia zadania (${assignConfirm.taskEndDate}) jest późniejsza niż data zakończenia projektu „${assignConfirm.projectName}" (${assignConfirm.projectEndDate}). Data zakończenia zadania zostanie zmieniona na ${assignConfirm.projectEndDate}.`}
+          message={`The task end date (${assignConfirm.taskEndDate}) is later than the project end date „${assignConfirm.projectName}" (${assignConfirm.projectEndDate}). The task end date will be changed to ${assignConfirm.projectEndDate}.`}
           onConfirm={() => {
             onAssignToProject(assignConfirm.taskId, assignConfirm.projectId, true);
             setAssignConfirm(null);
@@ -194,7 +194,7 @@ function buildInboxGroups(projects: Project[], areas: Area[], lifters: Lifter[])
     if (!group) {
       const area = areas.find(a => a.id === project.areaId);
       const lifter = project.lifterId ? lifters.find(l => l.id === project.lifterId) : null;
-      group = { areaId: project.areaId, areaName: area?.name ?? '(brak)', lifterId: project.lifterId, lifterName: lifter?.name ?? null, projects: [] };
+      group = { areaId: project.areaId, areaName: area?.name ?? '(none)', lifterId: project.lifterId, lifterName: lifter?.name ?? null, projects: [] };
       groups.push(group);
     }
     group.projects.push(project);
@@ -242,14 +242,14 @@ function ProjectPicker({ projects, areas, lifters, onAssign }: { projects: Proje
             <input
               ref={searchRef}
               className="inbox-project-search"
-              placeholder="Szukaj projektu..."
+              placeholder="Search projektu..."
               value={query}
               onChange={e => setQuery(e.target.value)}
               onKeyDown={e => { if (e.key === 'Escape') close(); }}
             />
             <div className="inbox-project-list">
               {groups.length === 0
-                ? <div className="inbox-project-option-empty">Brak wyników</div>
+                ? <div className="inbox-project-option-empty">No results</div>
                 : groups.map(group => (
                   <div key={`${group.areaId}-${group.lifterId ?? ''}`}>
                     <div className="inbox-project-group-header">

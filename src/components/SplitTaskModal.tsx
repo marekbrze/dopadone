@@ -61,16 +61,16 @@ export function SplitTaskModal({ taskName, onConfirm, onClose }: Props) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
         <div className="modal-header">
-          <span>Rozbij zadanie</span>
-          <button className="modal-close" onClick={onClose} aria-label="Zamknij">✕</button>
+          <span>Split task</span>
+          <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
         </div>
         <div className="modal-body">
           <div className="form-group">
-            <label>Oryginalne zadanie</label>
+            <label>Original task</label>
             <p className="split-task-original">{taskName}</p>
           </div>
           <div className="form-group">
-            <label>Nowe zadania</label>
+            <label>New tasks</label>
             {names.map((name, i) => (
               <div key={i} className="split-task-row">
                 <input
@@ -79,26 +79,26 @@ export function SplitTaskModal({ taskName, onConfirm, onClose }: Props) {
                   value={name}
                   onChange={e => updateName(i, e.target.value)}
                   onKeyDown={e => handleKeyDown(e, i)}
-                  placeholder={`Zadanie ${i + 1}`}
+                  placeholder={`Task ${i + 1}`}
                 />
                 <button
                   type="button"
                   className={`modal-close split-task-remove${names.length <= 1 ? ' invisible' : ''}`}
                   onClick={() => removeName(i)}
                   disabled={names.length <= 1}
-                  title="Usuń"
+                  title="Delete"
                 >
                   ✕
                 </button>
               </div>
             ))}
             <button type="button" className="split-task-add-btn" onClick={addInput}>
-              + dodaj zadanie
+              + add task
             </button>
           </div>
         </div>
         <div className="modal-footer">
-          <button className="cancel" onClick={onClose}>Anuluj</button>
+          <button className="cancel" onClick={onClose}>Cancel</button>
           <button className="btn-primary" onClick={handleConfirm} disabled={!hasAnyName}>
             Rozbij
           </button>

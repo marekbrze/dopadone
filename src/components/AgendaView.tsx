@@ -75,7 +75,7 @@ function getBlockColor(block: WorkBlock, areas: Area[]): string {
   return area?.color ?? '#5c4a38';
 }
 
-const DAY_LABELS = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'];
+const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const EVENT_COLOR = '#b8542a';
 
@@ -409,10 +409,10 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
       const dates = getWeekDates(anchorDate);
       const first = new Date(dates[0] + 'T00:00:00');
       const last = new Date(dates[6] + 'T00:00:00');
-      const fmt = (d: Date) => d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' });
+      const fmt = (d: Date) => d.toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
       return `${fmt(first)} – ${fmt(last)} ${first.getFullYear()}`;
     }
-    return new Date(anchorDate + 'T00:00:00').toLocaleDateString('pl-PL', {
+    return new Date(anchorDate + 'T00:00:00').toLocaleDateString('en-US', {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
     });
   };
@@ -600,35 +600,35 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
       {isManual && selectedBlock && (
         <div className={`agenda-left-panel${mobileTaskDrawerOpen ? ' mobile-open' : ''}`}>
           <div className="agenda-left-panel-mobile-close">
-            <span>Wszystkie zadania</span>
-            <button onClick={() => setMobileTaskDrawerOpen(false)} aria-label="Zamknij">✕</button>
+            <span>All tasks</span>
+            <button onClick={() => setMobileTaskDrawerOpen(false)} aria-label="Close">✕</button>
           </div>
           <div className="agenda-block-panel-header">
-            <span className="agenda-block-panel-title">Wszystkie zadania</span>
+            <span className="agenda-block-panel-title">All tasks</span>
           </div>
           <div className="agenda-left-panel-search">
             <input
               type="text"
-              placeholder="Szukaj zadania..."
+              placeholder="Search tasks..."
               value={leftPanelSearch}
               onChange={e => setLeftPanelSearch(e.target.value)}
-              aria-label="Szukaj"
+              aria-label="Search"
             />
           </div>
           <div className="agenda-grouping-switcher">
             <button
               className={`agenda-grouping-btn${leftPanelGrouping === 'area' ? ' active' : ''}`}
               onClick={() => setLeftPanelGrouping('area')}
-            >Obszar</button>
+            >Area</button>
             <button
               className={`agenda-grouping-btn${leftPanelGrouping === 'context' ? ' active' : ''}`}
               onClick={() => setLeftPanelGrouping('context')}
-            >Kontekst</button>
+            >Context</button>
           </div>
           <div className="agenda-block-panel-body">
             {leftPanelGrouping === 'area' && (
               groupedTasks.length === 0
-                ? <p className="agenda-block-panel-empty">Brak zadań</p>
+                ? <p className="agenda-block-panel-empty">No tasks</p>
                 : groupedTasks.map(areaGroup => (
                     <div key={areaGroup.areaId ?? '__no_area__'} className="agenda-task-area-group">
                       <div className="agenda-task-area-header">{areaGroup.areaName}</div>
@@ -652,7 +652,7 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                                 <button
                                   className="agenda-left-task-add-btn"
                                   onClick={() => handleAddTaskToBlock(task.id)}
-                                  title="Dodaj do bloku"
+                                  title="Add do bloku"
                                 >+</button>
                               </div>
                             );
@@ -664,7 +664,7 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
             )}
             {leftPanelGrouping === 'context' && (
               groupedByContext.length === 0
-                ? <p className="agenda-block-panel-empty">Brak zadań</p>
+                ? <p className="agenda-block-panel-empty">No tasks</p>
                 : groupedByContext.map(ctxGroup => (
                     <div key={ctxGroup.contextId ?? '__no_context__'} className="agenda-task-context-group">
                       <div className="agenda-task-context-header">
@@ -687,7 +687,7 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                             <button
                               className="agenda-left-task-add-btn"
                               onClick={() => handleAddTaskToBlock(task.id)}
-                              title="Dodaj do bloku"
+                              title="Add do bloku"
                             >+</button>
                           </div>
                         );
@@ -704,21 +704,21 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
       <div className="agenda-toolbar">
         <button className="agenda-nav-btn" onClick={() => navigate(-1)}>←</button>
         <button className="agenda-nav-btn" onClick={() => navigate(1)}>→</button>
-        <button className="agenda-today-btn" onClick={() => setAnchorDate(today)}>Dziś</button>
+        <button className="agenda-today-btn" onClick={() => setAnchorDate(today)}>Today</button>
         <span className="agenda-date-label">{dateLabel()}</span>
         <div className="agenda-view-toggle">
           <button
             className={`agenda-toggle-btn ${viewMode === 'week' ? 'active' : ''}`}
             onClick={() => setViewMode('week')}
-          >Tydzień</button>
+          >Week</button>
           <button
             className={`agenda-toggle-btn ${viewMode === 'day' ? 'active' : ''}`}
             onClick={() => setViewMode('day')}
-          >Dzień</button>
+          >Day</button>
         </div>
         {isManual && selectedBlock && (
           <button className="agenda-mobile-tasks-btn" onClick={() => setMobileTaskDrawerOpen(true)}>
-            ☰ Zadania
+            ☰ Tasks
           </button>
         )}
       </div>
@@ -1138,11 +1138,11 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
           <div className="agenda-block-panel-header">
             <div className="agenda-block-panel-header-top">
               <span className="agenda-block-panel-title">{selectedBlock.title}</span>
-              <button className="agenda-block-panel-close" onClick={() => { setSelectedBlockId(null); setSelectedTaskId(null); setMobileDetailSheetOpen(false); }} aria-label="Zamknij">✕</button>
+              <button className="agenda-block-panel-close" onClick={() => { setSelectedBlockId(null); setSelectedTaskId(null); setMobileDetailSheetOpen(false); }} aria-label="Close">✕</button>
             </div>
             <div className="agenda-block-panel-actions">
               <button onClick={() => onDuplicate(selectedBlock.id)}>Duplikuj</button>
-              <button onClick={() => setEditingBlock(selectedBlock)}>Edytuj blok</button>
+              <button onClick={() => setEditingBlock(selectedBlock)}>Edit block</button>
             </div>
           </div>
           <div className="agenda-block-panel-split">
@@ -1152,10 +1152,10 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                 <div className="agenda-block-add-task">
                   <input
                     type="text"
-                    placeholder="Dodaj zadanie do bloku..."
+                    placeholder="Add a task to the block..."
                     value={newBlockTaskName}
                     onChange={e => setNewBlockTaskName(e.target.value)}
-                    aria-label="Nowe zadanie"
+                    aria-label="New task"
                     onKeyDown={e => {
                       if (e.key === 'Enter' && newBlockTaskName.trim()) {
                         handleAddNewTaskToBlock(newBlockTaskName.trim());
@@ -1169,7 +1169,7 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                 {isManual ? (
                   <>
                     {pinnedUndoneTasks.length === 0 && pinnedDoneTasks.length === 0
-                      ? <p className="agenda-block-panel-empty">Przeciągnij zadania z lewego panelu lub wpisz nowe powyżej.</p>
+                      ? <p className="agenda-block-panel-empty">Drag tasks from the left panel or type new ones above.</p>
                       : pinnedUndoneTasks.map(task => {
                           const project = projects.find(p => p.id === task.projectId);
                           return (
@@ -1191,8 +1191,8 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                               <button
                                 className="agenda-right-task-remove-btn"
                                 onClick={e => { e.stopPropagation(); handleRemoveTaskFromBlock(task.id); }}
-                                title="Usuń z bloku"
-                                aria-label="Usuń"
+                                title="Delete z bloku"
+                                aria-label="Delete"
                               >✕</button>
                             </div>
                           );
@@ -1201,7 +1201,7 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                     {pinnedDoneTasks.length > 0 && (
                       <div className="block-done-section">
                         <button className="block-done-toggle" onClick={() => setShowBlockDone(v => !v)}>
-                          {showBlockDone ? '▾' : '▸'} Ukończone ({pinnedDoneTasks.length})
+                          {showBlockDone ? '▾' : '▸'} Completed ({pinnedDoneTasks.length})
                         </button>
                         {showBlockDone && pinnedDoneTasks.map(task => {
                           const project = projects.find(p => p.id === task.projectId);
@@ -1224,8 +1224,8 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                               <button
                                 className="agenda-right-task-remove-btn"
                                 onClick={e => { e.stopPropagation(); handleRemoveTaskFromBlock(task.id); }}
-                                title="Usuń z bloku"
-                                aria-label="Usuń"
+                                title="Delete z bloku"
+                                aria-label="Delete"
                               >✕</button>
                             </div>
                           );
@@ -1236,7 +1236,7 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                 ) : (
                   <>
                     {matchingTasks.length === 0 && matchingDoneTasks.length === 0
-                      ? <p className="agenda-block-panel-empty">Brak zadań pasujących do filtrów bloku.</p>
+                      ? <p className="agenda-block-panel-empty">No tasks match the block filters.</p>
                       : matchingTasks.map(task => {
                           const project = projects.find(p => p.id === task.projectId);
                           return (
@@ -1262,7 +1262,7 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                     {matchingDoneTasks.length > 0 && (
                       <div className="block-done-section">
                         <button className="block-done-toggle" onClick={() => setShowBlockDone(v => !v)}>
-                          {showBlockDone ? '▾' : '▸'} Ukończone ({matchingDoneTasks.length})
+                          {showBlockDone ? '▾' : '▸'} Completed ({matchingDoneTasks.length})
                         </button>
                         {showBlockDone && matchingDoneTasks.map(task => {
                           const project = projects.find(p => p.id === task.projectId);
@@ -1293,10 +1293,10 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
             </div>
             {/* Right half: project notes */}
             <div className="agenda-block-panel-right">
-              <div className="agenda-block-notes-header">Notatki projektów</div>
+              <div className="agenda-block-notes-header">Project notes</div>
               <div className="agenda-block-notes-body">
                 {blockProjectNoteGroups.length === 0 ? (
-                  <p className="agenda-block-panel-empty">Brak projektów z zadaniami w tym bloku.</p>
+                  <p className="agenda-block-panel-empty">No projects with tasks in this block.</p>
                 ) : blockProjectNoteGroups.map(({ project, notes }) => (
                   <div key={project.id} className="block-notes-project-group">
                     <div className="block-notes-project-header">
@@ -1309,12 +1309,12 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                           {note.title && <div className="block-note-title">{note.title}</div>}
                           <div className="block-note-content">{renderMarkdown(note.content)}</div>
                           <div className="block-note-meta">
-                            {new Date(note.updatedAt).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })}
+                            {new Date(note.updatedAt).toLocaleDateString('en-US', { day: 'numeric', month: 'short' })}
                             <button
                               className="block-note-delete"
                               onClick={() => onDeleteNote(note.id)}
-                              title="Usuń notatkę"
-                              aria-label="Usuń notatkę"
+                              title="Delete note"
+                              aria-label="Delete note"
                             >✕</button>
                           </div>
                         </div>
@@ -1323,7 +1323,7 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                     <div className="block-note-add">
                       <textarea
                         className="block-note-add-input"
-                        placeholder={`Dodaj notatkę do „${project.name}"…`}
+                        placeholder={`Add a note to "${project.name}"…`}
                         value={noteInputs[project.id] ?? ''}
                         onChange={e => setNoteInputs(prev => ({ ...prev, [project.id]: e.target.value }))}
                         onKeyDown={async e => {
@@ -1343,7 +1343,7 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                           await onAddNote(project.id, { content });
                           setNoteInputs(prev => ({ ...prev, [project.id]: '' }));
                         }}
-                      >Dodaj</button>
+                      >Add</button>
                     </div>
                   </div>
                 ))}
@@ -1360,8 +1360,8 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
             <div className="agenda-block-panel-header">
               <span className="agenda-block-panel-title">◈ {event.title}</span>
               <div className="agenda-block-panel-actions">
-                <button onClick={() => setEditingEvent(event)}>Edytuj</button>
-                <button onClick={() => { setSelectedEventId(null); setMobileDetailSheetOpen(false); }} aria-label="Zamknij">✕</button>
+                <button onClick={() => setEditingEvent(event)}>Edit</button>
+                <button onClick={() => { setSelectedEventId(null); setMobileDetailSheetOpen(false); }} aria-label="Close">✕</button>
               </div>
             </div>
             <div className="agenda-block-panel-body" style={{ padding: 0 }}>

@@ -23,14 +23,14 @@ export function ConfirmModal({ title, message, onConfirm, onCancel }: Props) {
       <div className="modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
         <div className="modal-header">
           <span>{title}</span>
-          <button className="modal-close" onClick={onCancel} aria-label="Zamknij">✕</button>
+          <button className="modal-close" onClick={onCancel} aria-label="Close">✕</button>
         </div>
         <div className="modal-body">
           <p style={{ margin: 0, lineHeight: 1.5 }}>{message}</p>
         </div>
         <div className="modal-actions">
-          <button className="btn-primary" onClick={onConfirm}>Potwierdź</button>
-          <button className="cancel" onClick={onCancel}>Anuluj</button>
+          <button className="btn-primary" onClick={onConfirm}>Confirm</button>
+          <button className="cancel" onClick={onCancel}>Cancel</button>
         </div>
       </div>
     </div>

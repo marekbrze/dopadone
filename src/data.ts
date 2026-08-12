@@ -13,20 +13,20 @@ function migrateEffort(raw: unknown): Effort | null {
 
 export const defaultData: AppState = {
   areas: [
-    { id: crypto.randomUUID(), name: 'Dom', color: '#4CAF50' },
-    { id: crypto.randomUUID(), name: 'Praca', color: '#2196F3' },
-    { id: crypto.randomUUID(), name: 'Zdrowie', color: '#FF5722' },
+    { id: crypto.randomUUID(), name: 'Home', color: '#4CAF50' },
+    { id: crypto.randomUUID(), name: 'Work', color: '#2196F3' },
+    { id: crypto.randomUUID(), name: 'Health', color: '#FF5722' },
     { id: crypto.randomUUID(), name: 'Zakupy', color: '#8B7355', isSystem: true },
   ],
   lifters: [],
   projects: [],
   contexts: [
-    { id: crypto.randomUUID(), name: 'Telefon', icon: '📞' },
+    { id: crypto.randomUUID(), name: 'Phone', icon: '📞' },
     { id: crypto.randomUUID(), name: 'E-mail', icon: '✉️' },
-    { id: crypto.randomUUID(), name: 'Wiadomość', icon: '💬' },
-    { id: crypto.randomUUID(), name: 'Projektowanie', icon: '🎨' },
-    { id: crypto.randomUUID(), name: 'Komputer', icon: '💻' },
-    { id: crypto.randomUUID(), name: 'Na mieście', icon: '🏙️' },
+    { id: crypto.randomUUID(), name: 'Message', icon: '💬' },
+    { id: crypto.randomUUID(), name: 'Design', icon: '🎨' },
+    { id: crypto.randomUUID(), name: 'Computer', icon: '💻' },
+    { id: crypto.randomUUID(), name: 'Errands', icon: '🏙️' },
   ],
   tasks: [],
   workBlocks: [],

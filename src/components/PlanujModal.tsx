@@ -123,19 +123,19 @@ export function PlanujModal({ areas, projects, tasks, todayStr, onUpdateTask, on
 
   return (
     <div className="modal-overlay planuj-overlay" onClick={handleOverlayClick} ref={overlayRef}>
-      <div className="modal planuj-modal" ref={modalRef} role="dialog" aria-modal="true" aria-label="Planuj dzień">
+      <div className="modal planuj-modal" ref={modalRef} role="dialog" aria-modal="true" aria-label="Plan the day">
         <div className="modal-header">
           <h2>Planuj</h2>
-          <button className="modal-close" onClick={onClose} aria-label="Zamknij">✕</button>
+          <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
         </div>
 
         {areasWithTasks.length === 0 ? (
           <div className="planuj-empty">
-            <p>Brak zadań następnych do zaplanowania.</p>
+            <p>No next tasks to schedule.</p>
           </div>
         ) : (
           <>
-            <div className="planuj-tabs" role="tablist" aria-label="Obszary">
+            <div className="planuj-tabs" role="tablist" aria-label="Areas">
               {areasWithTasks.map((area, i) => (
                 <button
                   key={area.id}
@@ -150,10 +150,10 @@ export function PlanujModal({ areas, projects, tasks, todayStr, onUpdateTask, on
               ))}
             </div>
 
-            <div className="planuj-content" role="tabpanel" aria-label={activeArea?.name ?? 'Obszar'}>
+            <div className="planuj-content" role="tabpanel" aria-label={activeArea?.name ?? 'Area'}>
               {projectGroups.length === 0 ? (
                 <div className="planuj-empty">
-                  <p>Brak zadań następnych w tym obszarze.</p>
+                  <p>No next tasks in this area.</p>
                 </div>
               ) : (
                 projectGroups.map(group => (
@@ -172,9 +172,9 @@ export function PlanujModal({ areas, projects, tasks, todayStr, onUpdateTask, on
                             className={`planuj-action-btn${isPlanned ? ' checked' : ''}`}
                             onClick={() => handleToggleToday(task)}
                             disabled={isPlanning}
-                            aria-label={isPlanned ? 'Cofnij planowanie' : 'Zrób dziś'}
+                            aria-label={isPlanned ? 'Unschedule' : 'Do today'}
                           >
-                            {isPlanned ? 'Dziś' : 'Zrób dziś'}
+                            {isPlanned ? 'Today' : 'Do today'}
                           </button>
                         </div>
                       );

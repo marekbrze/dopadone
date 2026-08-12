@@ -12,12 +12,12 @@ interface Props {
 type HabitKey = 'inbox' | 'today' | 'projects';
 
 const HABITS: { key: HabitKey; name: string }[] = [
-  { key: 'inbox', name: 'Przetwórz inbox' },
-  { key: 'today', name: 'Przetwórz dziś' },
-  { key: 'projects', name: 'Przetwórz projekty' },
+  { key: 'inbox', name: 'Process inbox' },
+  { key: 'today', name: 'Process today' },
+  { key: 'projects', name: 'Process projects' },
 ];
 
-const DAY_LABELS = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'];
+const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 function toDateString(d: Date): string {
   const y = d.getFullYear();
@@ -54,18 +54,18 @@ function countDone(day: DailyPracticeDay): number {
 }
 
 function getPolishDayOfWeek(date: Date): string {
-  return date.toLocaleDateString('pl-PL', { weekday: 'long' });
+  return date.toLocaleDateString('en-US', { weekday: 'long' });
 }
 
 function formatPolishDate(dateStr: string): string {
   const d = new Date(dateStr + 'T00:00:00');
-  return d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+  return d.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 function formatTime(iso: string | null): string {
   if (!iso) return '';
   const d = new Date(iso);
-  return d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 }
 
 export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
@@ -154,7 +154,7 @@ export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
         <header className="dp-header">
           <div className="dp-label">Daily practice</div>
           <div className="dp-date">
-            {todayDate.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' })}
+            {todayDate.toLocaleDateString('en-US', { day: 'numeric', month: 'long' })}
             <span style={{ fontWeight: 400, color: 'var(--text-muted)', marginLeft: 6 }}>
               {getPolishDayOfWeek(todayDate)}
             </span>
@@ -171,13 +171,13 @@ export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
                 key={key}
                 onClick={() => toggleHabit(key)}
                 aria-pressed={done}
-                aria-label={`${name}: ${done ? 'gotowe' : 'jeszcze nie'}${auto && !done ? ', wykryto automatycznie' : ''}`}
+                aria-label={`${name}: ${done ? 'done' : 'not yet'}${auto && !done ? ', detected automatically' : ''}`}
               >
                 <span className="dp-habit-left">
                   <span className="dp-habit-name">{name}</span>
-                  {auto && !done && <span className="dp-habit-auto">Wygląda na gotowe</span>}
+                  {auto && !done && <span className="dp-habit-auto">Looks done</span>}
                 </span>
-                <span className="dp-habit-status">{done ? 'Gotowe' : 'Jeszcze nie'}</span>
+                <span className="dp-habit-status">{done ? 'Done' : 'Jeszcze nie'}</span>
               </button>
             );
           })}
@@ -185,8 +185,8 @@ export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
 
         <div className="dp-section-divider" />
 
-        <section className="dp-week" aria-label="Tydzień">
-          <div className="dp-week-label">Ten tydzień</div>
+        <section className="dp-week" aria-label="Week">
+          <div className="dp-week-label">This week</div>
           <div className="dp-week-grid" role="grid">
             {weekDays.map(({ date, label, dayNum }) => {
               const isFuture = date > today;
@@ -210,7 +210,7 @@ export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
                     if (!isFuture) setSelectedDay(prev => prev === date ? null : date);
                   }}
                   disabled={isFuture}
-                  aria-label={`${formatPolishDate(date)}: ${doneCount}/3${isFuture ? ' (przyszłość)' : ''}`}
+                  aria-label={`${formatPolishDate(date)}: ${doneCount}/3${isFuture ?  (future) : ''}`}
                 >
                   <span className="dp-day-num">{dayNum}</span>
                   <span className="dp-day-label">{label}</span>
@@ -220,8 +220,8 @@ export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
           </div>
           <div className="dp-legend">
             <span className="dp-legend-item"><span className="dp-legend-swatch dp-legend-swatch--full" /> 3/3</span>
-            <span className="dp-legend-item"><span className="dp-legend-swatch dp-legend-swatch--partial" /> Częściowo</span>
-            <span className="dp-legend-item"><span className="dp-legend-swatch dp-legend-swatch--empty" /> Brak</span>
+            <span className="dp-legend-item"><span className="dp-legend-swatch dp-legend-swatch--partial" /> Partial</span>
+            <span className="dp-legend-item"><span className="dp-legend-swatch dp-legend-swatch--empty" /> None</span>
           </div>
         </section>
 
@@ -229,7 +229,7 @@ export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
           <div className="dp-detail">
             <div className="dp-detail-header">
               <span className="dp-detail-date">{formatPolishDate(viewedDay)}</span>
-              <button className="dp-detail-back" onClick={() => setSelectedDay(null)}>Dziś</button>
+              <button className="dp-detail-back" onClick={() => setSelectedDay(null)}>Today</button>
             </div>
             <div className="dp-detail-habits">
               {HABITS.map(({ key, name }) => {
@@ -238,7 +238,7 @@ export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
                 return (
                   <div key={key} className={`dp-detail-habit${done ? ' dp-detail-habit--done' : ''}`}>
                     <span className="dp-detail-habit-name">{name}</span>
-                    <span className="dp-detail-habit-meta">{done ? `Gotowe${ts ? ' o ' + formatTime(ts) : ''}` : 'Nieukończone'}</span>
+                    <span className="dp-detail-habit-meta">{done ? `Done${ts ? ' at ' + formatTime(ts) : ''}` : 'Not done'}</span>
                   </div>
                 );
               })}
@@ -248,7 +248,7 @@ export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
 
         {!hasHistory && !isAllDone && (
           <div className="dp-empty-state">
-            <p>Zacznij codzienną praktykę. Przetwórz inbox, dzisiejsze zadania i projekty, by budować nawyk konsekwencji.</p>
+            <p>Start a daily practice. Process your inbox, today's tasks, and projects to build a habit of consistency.</p>
           </div>
         )}
       </div>

@@ -20,7 +20,7 @@ export function RowMenuButton({ onEdit, onArchive, onDelete }: Props) {
 
   return (
     <>
-      <button className="row-menu-btn" onClick={handleClick} title="Więcej opcji">⋯</button>
+      <button className="row-menu-btn" onClick={handleClick} title="More options">⋯</button>
       {open && (
         <ContextMenu
           x={pos.x}

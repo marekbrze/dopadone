@@ -21,4 +21,4 @@ React, Vite, TypeScript, Dexie (IndexedDB), optional Dexie Cloud.
 
 ## Status
 
-In active development. Product and design rationale in `PRODUCT.md` and `DESIGN.md` (Polish).
+In active development. Product and design rationale in `PRODUCT.md` and `DESIGN.md`.

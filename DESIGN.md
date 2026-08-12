@@ -1,6 +1,6 @@
 ---
 name: Dopadone
-description: Osobisty menedżer zadań i projektów z metaforą ciepłego biurka
+description: Personal task and project manager with a warm-desk metaphor
 colors:
   oatmeal: "#f4efe5"
   linen: "#faf7f0"
@@ -81,44 +81,44 @@ components:
 
 ## 1. Overview
 
-**Creative North Star: "Ciepłe biurko"**
+**Creative North Star: "A warm desk"**
 
-Otwarty notatnik na biurku, rano. Porządek, cisza, wszystko na swoim miejscu. Intymna przestrzeń pracy, gdzie czujesz spokój i kontrolę. Nie dashboard, nie narzędzie zespołowe. Osobisty ekosystem zadań i projektów, który oddycha wraz z Tobą przez cały dzień.
+An open notebook on a desk, in the morning. Order, silence, everything in its place. An intimate workspace where you feel calm and in control. Not a dashboard, not a team tool. A personal ecosystem of tasks and projects that breathes with you throughout the day.
 
-System wizualny jest celowo powściągliwy: ciepła paleta owsa i espresso, niemal ostre krawędzie, IBM Plex Sans jako jedyna rodzina typograficzna. Głębia przez tonalne warstwy papieru, nie przez cienie. Ruch tylko przy zmianach stanu, nigdy dekoracyjny. Każdy piksel celowy, każda decyzja designu służy spokoju użytkownika.
+The visual system is deliberately restrained: a warm palette of oat and espresso, almost sharp edges, IBM Plex Sans as the only type family. Depth through tonal layers of paper, not through shadows. Motion only on state changes, never decorative. Every pixel intentional, every design decision serves the user's calm.
 
-Ten system świadomie odrzuca estetykę SaaS dashboardów (Todoist, Asana, Monday), korporacyjnych project managerów (Jira, ClickUp) i gamifikacji (Habitica, Forest). Zero gradientów, zero ciemnych sidebarów, zero everywhere-onboarding.
+This system consciously rejects the aesthetic of SaaS dashboards (Todoist, Asana, Monday), corporate project managers (Jira, ClickUp), and gamification (Habitica, Forest). Zero gradients, zero dark sidebars, zero everywhere-onboarding.
 
 **Key Characteristics:**
-- Ciepła paleta "papierowa" z odcieniami owsa, lnu i espresso
-- Niemal ostre krawędzie (1px radius) jako wyraz precyzji
-- Jedna rodzina typograficzna z hierarchią przez wagę, rozmiar i tracking
-- Głębia tonalna (warstwy papieru), nie cieniowa
-- Ruch wyłącznie przy zmianach stanu (0.1–0.2s), zero choreografii
+- Warm "paper" palette with shades of oat, linen, and espresso
+- Almost sharp edges (1px radius) as an expression of precision
+- A single type family with hierarchy through weight, size, and tracking
+- Tonal depth (paper layers), not shadow-based depth
+- Motion only on state changes (0.1–0.2s), zero choreography
 
 ## 2. Colors: The Oatmeal Palette
 
-Paleta czerpie z fizycznych materiałów: niezadrukowany papier, naturalne włókna, palona umbra. Wszystkie neutralne odcięte w stronę ciepłego brązu, nie szarości.
+The palette draws from physical materials: unprinted paper, natural fibers, burnt umber. All neutrals shifted toward warm brown, not gray.
 
 ### Primary
-- **Burnt Umber** (#5c4a38): akcent akcji. Przyciski submit, aktywne stany, akcentowe elementy. Używany celowo na ≤10% powierzchni.
+- **Burnt Umber** (#5c4a38): the action accent. Submit buttons, active states, accent elements. Used intentionally on ≤10% of the surface.
 
 ### Neutral
-- **Oatmeal** (#f4efe5): tło główne. Ciepły krem, bazowa płaszczyzna aplikacji.
-- **Linen** (#faf7f0): powierzchnie wyżej w hierarchii (header, karty, modale). Lekko jaśniejszy niż tło.
-- **Sandstone** (#ece7da): powierzchnie wciśnięte, hover tła, elementy wtórne. Ciemniejszy niż tło.
-- **Warm Border** (#cfc7b4): granice między sekcjami, ramki, dividery.
-- **Mist Border** (#e2dbd0): subtelniejsze granice wewnątrz sekcji, lżejsze dividery.
+- **Oatmeal** (#f4efe5): main background. A warm cream, the base plane of the app.
+- **Linen** (#faf7f0): surfaces higher in the hierarchy (header, cards, modals). Slightly lighter than the background.
+- **Sandstone** (#ece7da): pressed surfaces, background hover, secondary elements. Darker than the background.
+- **Warm Border** (#cfc7b4): boundaries between sections, frames, dividers.
+- **Mist Border** (#e2dbd0): subtler boundaries within sections, lighter dividers.
 
 ### Text
-- **Espresso** (#1c1712): tekst główny. Głęboki brąz z kontrastem 17.2:1 na Oatmeal.
-- **Muted Bark** (#5c4e40): tekst drugorzędny. Ciepły brąz z kontrastem 7.1:1.
-- **Dry Leaf** (#736151): tekst trzeciorzędny, placeholder, hint. Kontrast 5.2:1.
+- **Espresso** (#1c1712): main text. A deep brown with a 17.2:1 contrast on Oatmeal.
+- **Muted Bark** (#5c4e40): secondary text. A warm brown with a 7.1:1 contrast.
+- **Dry Leaf** (#736151): tertiary text, placeholders, hints. 5.2:1 contrast.
 
 ### Named Rules
-**The Paper Layer Rule.** Głębia jest tonalna. Jasność płaszczyzny określa jej pozycję w hierarchii: Linen (wyższa) > Oatmeal (baza) > Sandstone (niższa). Nie używaj cieni do rozróżniania powierzchni.
+**The Paper Layer Rule.** Depth is tonal. A surface's lightness defines its position in the hierarchy: Linen (higher) > Oatmeal (base) > Sandstone (lower). Don't use shadows to distinguish surfaces.
 
-**The Espresso Accent Rule.** Burnt Umber (#5c4a38) to jedyny akcent. Pojawia się na ≤10% powierzchni ekranu: przyciski submit, aktywne stany, focus ringi. Reszta to neutralne tony.
+**The Espresso Accent Rule.** Burnt Umber (#5c4a38) is the only accent. It appears on ≤10% of the screen: submit buttons, active states, focus rings. Everything else is neutral tones.
 
 ## 3. Typography
 
@@ -126,65 +126,65 @@ Paleta czerpie z fizycznych materiałów: niezadrukowany papier, naturalne włó
 **Body Font:** IBM Plex Sans (with Helvetica Neue, Arial, sans-serif)
 **Label Font:** IBM Plex Sans (with Helvetica Neue, Arial, sans-serif)
 
-**Character:** Jedna rodzina, hierarchia przez wagę i tracking. Elegancka powściągliwość: nie potrzeba dwóch fontów, żeby zbudować wyrazową typografię. Display z szerokim trackingiem (0.06em) i dużą wagą (600) kontrastuje z lekkim body (400) i czytelnym labelem (600, 10px, szeroki tracking).
+**Character:** One family, hierarchy through weight and tracking. Elegant restraint: you don't need two fonts to build an expressive typography. Display with wide tracking (0.06em) and heavy weight (600) contrasts with light body (400) and a readable label (600, 10px, wide tracking).
 
 ### Hierarchy
-- **Display** (600, 15px, uppercase, tracking 0.06em): logo, nagłówki główne. Rzadko używany, mocno wyrazowy.
-- **Headline** (600, 13px, uppercase, tracking 0.10em): nagłówki sekcji, modali, paneli.
-- **Title** (400, 14px, line-height 1.4): nazwy zadań, projekty, elementy listy. Główny czytelny tekst.
-- **Body** (400, 14px, line-height 1.4): opisy, notatki. Maksymalna długość linii 65–75ch.
-- **Label** (600, 10px, uppercase, tracking 0.10–0.14em): etykiety kolumn, przyciski, tagi, mikro-interfejs. Tracking rośnie wraz ze spadkiem rozmiaru.
+- **Display** (600, 15px, uppercase, tracking 0.06em): logo, main headings. Rarely used, highly expressive.
+- **Headline** (600, 13px, uppercase, tracking 0.10em): section, modal, and panel headings.
+- **Title** (400, 14px, line-height 1.4): task names, projects, list items. The main readable text.
+- **Body** (400, 14px, line-height 1.4): descriptions, notes. Maximum line length 65–75ch.
+- **Label** (600, 10px, uppercase, tracking 0.10–0.14em): column labels, buttons, tags, micro-interface. Tracking grows as size shrinks.
 
 ### Named Rules
-**The Weight-And-Tracking Rule.** Hierarchia jest przez wagę (300–600) + tracking (0.01–0.14em) + rozmiar (10–15px), nie przez różne fonty. Nie dodawaj drugiej rodziny.
+**The Weight-And-Tracking Rule.** Hierarchy comes from weight (300–600) + tracking (0.01–0.14em) + size (10–15px), not from different fonts. Don't add a second family.
 
 ## 4. Elevation
 
-System jest płaski z głębią tonalną. Cienie pojawiają się tylko przy modali i aktywnych tabach jako minimalny akcent przestrzenny.
+The system is flat with tonal depth. Shadows appear only on modals and active tabs as a minimal spatial accent.
 
-**Tonalna hierarchia powierzchni:**
-1. **Linen** (#faf7f0) — najwyższa: header, modale, aktywne karty
-2. **Oatmeal** (#f4efe5) — baza: tło główne, ciała kolumn
-3. **Sandstone** (#ece7da) — najniższa: powierzchnie wciśnięte, hover tła
+**Tonal surface hierarchy:**
+1. **Linen** (#faf7f0) — highest: header, modals, active cards
+2. **Oatmeal** (#f4efe5) — base: main background, column bodies
+3. **Sandstone** (#ece7da) — lowest: pressed surfaces, background hover
 
-**Shadow Vocabulary (minimalny):**
-- **Modal shadow** (`0 2px 8px rgba(28,23,18,0.08), 0 8px 32px rgba(28,23,18,0.10)`): wyłącznie dla modali i overlay paneli. Ciepły tint (28,23,18), nigdy czysta czerń.
-- **Tab shadow** (`0 1px 3px rgba(0,0,0,0.10)`): aktywna zakładka w segmented control.
+**Shadow Vocabulary (minimal):**
+- **Modal shadow** (`0 2px 8px rgba(28,23,18,0.08), 0 8px 32px rgba(28,23,18,0.10)`): only for modals and overlay panels. Warm tint (28,23,18), never pure black.
+- **Tab shadow** (`0 1px 3px rgba(0,0,0,0.10)`): the active tab in a segmented control.
 
 ### Named Rules
-**The Flat-By-Default Rule.** Powierzchnie są płaskie w spoczynku. Cienie pojawiają się tylko przy modali i aktywnych tabach. Nigdy na kartach zadań, panelach, czy listach.
+**The Flat-By-Default Rule.** Surfaces are flat at rest. Shadows appear only on modals and active tabs. Never on task cards, panels, or lists.
 
 ## 5. Components
 
-Filozofia: wyrafinowane i powściągliwe. Wystarczająco wyraźne żeby widzieć, wystarczająco ciche żeby nie rozpraszać.
+Philosophy: refined and restrained. Distinct enough to see, quiet enough not to distract.
 
 ### Buttons
-- **Shape:** niemal ostre (1px radius)
+- **Shape:** almost sharp (1px radius)
 - **Primary (Submit):** Burnt Umber bg, Linen text, 1px radius, padding 7px 18px, label style (10px, 600, uppercase, tracking 0.10em)
 - **Ghost:** transparent bg, Muted Bark text, 1px solid Warm Border, 1px radius, padding 5px 13px
-- **Hover:** bg zmienia się na Sandstone (ghost) lub Soft Umber (primary). Border-color na Soft Umber. Duration 0.15s.
+- **Hover:** bg changes to Sandstone (ghost) or Soft Umber (primary). Border-color to Soft Umber. Duration 0.15s.
 
 ### Navigation Tabs
-- **Area tabs:** text-only z bottom-border indicator. Active: pełny tekst kolor + 2px bottom border. Padding 12px 18px 10px.
-- **Segmented tabs (column tabs):** pill-style w Sandstone container. Active tab: Linen bg + subtelny shadow. Inactive: transparent.
-- **Hover:** kolor tekstu z text-faint na text-muted. Duration 0.2s.
+- **Area tabs:** text-only with a bottom-border indicator. Active: full-strength text color + 2px bottom border. Padding 12px 18px 10px.
+- **Segmented tabs (column tabs):** pill-style in a Sandstone container. Active tab: Linen bg + subtle shadow. Inactive: transparent.
+- **Hover:** text color shifts from text-faint to text-muted. Duration 0.2s.
 
 ### Inputs / Fields
 - **Style:** transparent bg, no border, bottom-only border 1px solid Warm Border, radius 0.
-- **Placeholder:** Dry Leaf kolor, font-weight 300.
-- **Focus:** border-bottom zmienia się na Burnt Umber. Duration 0.15s.
+- **Placeholder:** Dry Leaf color, font-weight 300.
+- **Focus:** border-bottom changes to Burnt Umber. Duration 0.15s.
 - **Modal input:** 15px, font-weight 300, padding 8px 0.
 
 ### Modals
 - **Overlay:** rgba(28,23,18,0.25) + backdrop-filter blur(2px).
 - **Container:** Linen bg, 1px solid Warm Border, 2px radius, padding 32px.
-- **Width:** 360px. Shadow: modal-shadow (ciepły tint).
+- **Width:** 360px. Shadow: modal-shadow (warm tint).
 
 ### Task Items
 - **Checkbox:** 14px, accent-color Burnt Umber.
 - **Name:** 14px, weight 400, line-height 1.4. Done: line-through + Muted Bark.
-- **Priority dot:** 5px circle, kolor zależny od priorytetu.
-- **Hover:** tekst przesuwa się w prawo (padding-left 2px → 10px). Duration 0.15s.
+- **Priority dot:** 5px circle, color depends on priority.
+- **Hover:** text shifts to the right (padding-left 2px → 10px). Duration 0.15s.
 
 ### Chips / Pills (Energy, Context)
 - **Style:** transparent bg, 1px solid Warm Border, 1px radius, padding 4px 8px.
@@ -195,19 +195,19 @@ Filozofia: wyrafinowane i powściągliwe. Wystarczająco wyraźne żeby widzieć
 ## 6. Do's and Don'ts
 
 ### Do:
-- **Do** używaj tonalnej hierarchii (Linen > Oatmeal > Sandstone) do rozróżniania warstw powierzchni.
-- **Do** ograniczaj akcent Burnt Umber do ≤10% powierzchni ekranu. Jego rzadkość jest siłą.
-- **Do** stosuj 1px radius jako domyślny. Ostre krawędzie są wyrazem precyzji, nie błędu.
-- **Do** używaj ciepłego tint w cieniach: rgba(28,23,18,...), nigdy czystej czerni.
-- **Do** buduj hierarchię typograficzną przez wagę + tracking + rozmiar w ramach jednej rodziny.
-- **Do** używaj transition duration 0.1–0.2s, zawsze na właściwościach stanu (color, background, border-color).
+- **Do** use tonal hierarchy (Linen > Oatmeal > Sandstone) to distinguish surface layers.
+- **Do** limit the Burnt Umber accent to ≤10% of the screen surface. Its rarity is its strength.
+- **Do** use a 1px radius as the default. Sharp edges express precision, not error.
+- **Do** use a warm tint in shadows: rgba(28,23,18,...), never pure black.
+- **Do** build typographic hierarchy through weight + tracking + size within a single family.
+- **Do** use transition durations of 0.1–0.2s, always on state properties (color, background, border-color).
 
 ### Don't:
-- **Don't** używaj cieni na kartach zadań, panelach, czy listach. Cienie są wyłącznie dla modali i aktywnych tab.
-- **Don't** dodawaj gradientów, glassmorphismu, ani blur dekoracyjny (backdrop-filter blur > 2px tylko przy modal overlay).
-- **Don't** używaj ciemnych sidebarów, neonowych kolorów, ani corporate feel. To nie jest SaaS dashboard. Odrzucony: Todoist, Asana, Monday, Jira, ClickUp.
-- **Don't** stosuj gamifikacji: odznak, punktów, streaków, social features. Odrzucony: Habitica, Forest.
-- **Don't** dodawaj drugiej rodziny typograficznej. IBM Plex Sans wystarczy.
-- **Don't** używaj border-left ani border-right > 1px jako kolorowy pasek akcentowy.
-- **Don't** animuj właściwości layout (width, height, top, left). Tylko color, background, border-color, opacity, transform.
-- **Don't** używaj czystej czerni (#000) ani czystej bieli (#fff). Każdy neutral odcięty w stronę ciepłego brązu.
+- **Don't** use shadows on task cards, panels, or lists. Shadows are only for modals and active tabs.
+- **Don't** add gradients, glassmorphism, or decorative blur (backdrop-filter blur > 2px only on modal overlay).
+- **Don't** use dark sidebars, neon colors, or corporate feel. This is not a SaaS dashboard. Rejected: Todoist, Asana, Monday, Jira, ClickUp.
+- **Don't** apply gamification: badges, points, streaks, social features. Rejected: Habitica, Forest.
+- **Don't** add a second type family. IBM Plex Sans is enough.
+- **Don't** use border-left or border-right > 1px as a colored accent bar.
+- **Don't** animate layout properties (width, height, top, left). Only color, background, border-color, opacity, transform.
+- **Don't** use pure black (#000) or pure white (#fff). Every neutral shifted toward warm brown.
