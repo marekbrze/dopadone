@@ -1,54 +1,24 @@
-# Dopadone
+# dopadone
 
-Prosta aplikacja do zarządzania zadaniami i projektami.
+A calm, local-first task manager built around GTD. Areas, projects, tasks — with views tuned to the phase of work you're in: planning, doing, or reviewing.
 
-## Uruchomienie
+**Live →** <https://marekbrze.github.io/dopadone/>
 
-**[Otwórz Dopadone →](https://marekbrze.github.io/dopadone-web)**
+## The thinking
 
-## Szybki start
+The starting question wasn't "what features?" but "what should a task manager *feel* like?" This project commits to an answer: **calm, warm, precise** — a well-organized notebook, not a dashboard.
 
-1. Otwórz aplikację — kreator poprowadzi Cię przez konfigurację
-2. Wybierz obszary życia (np. Praca, Dom, Zdrowie) i dostosuj konteksty
-3. Opcjonalnie dodaj pierwszy projekt
-4. Gotowe — Twoja struktura jest gotowa do pracy
+- **Paper, not pixels.** Warm palette, generous spacing, no gamification, no streaks, no badges. The interface shouldn't manufacture urgency.
+- **Structure over features.** The hierarchy (areas, projects, tasks) is the core; views serve the right information at the right moment instead of showing everything at once.
+- **Local-first = trust.** No account by default, no cloud. Data lives in IndexedDB. Optional Dexie Cloud sync if you want it.
+- **Accessible by construction.** WCAG AA, keyboard navigation, semantic HTML, `prefers-reduced-motion` respected.
 
-## Jak to działa
+Anti-references, stated explicitly in the docs: Todoist/Asana (icon overload, corporate feel), Jira/ClickUp (complexity over clarity), Habitica/Forest (gamification).
 
-Organizujesz pracę w hierarchii czterech poziomów:
+## Tech
 
-**Obszar** — główna sfera życia
-Przykłady: Praca, Dom, Zdrowie, Finanse
+React, Vite, TypeScript, Dexie (IndexedDB), optional Dexie Cloud.
 
-&nbsp;&nbsp;**Podobszar** (opcjonalny) — podkategoria obszaru
-&nbsp;&nbsp;Przykłady: Samochód, Ogród, Inwestycje
+## Status
 
-&nbsp;&nbsp;&nbsp;&nbsp;**Projekt** — konkretne przedsięwzięcie z planowanym końcem
-&nbsp;&nbsp;&nbsp;&nbsp;Przykłady: Remont łazienki, Prezentacja Q3, Dieta 30 dni
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Zadanie** — jedna czynność do wykonania
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Przykłady: Kup płytki, Wyślij ofertę, Zaplanuj jadłospis
-
-## Widoki
-
-- **Inbox** — zadania bez przypisanego projektu, punkt startowy dnia
-- **Dziś** — kalendarz dzienny z blokami czasowymi i wydarzeniami
-- **Agenda** — wielotygodniowy przegląd wydarzeń i bloków
-- **Planowanie** — organizacja obszarów, projektów i zadań
-- **Robienie** — tryb skupienia na aktywnych zadaniach
-
-## Funkcje
-
-- Priorytety zadań (niski, średni, wysoki)
-- Nakład pracy (XS–XL)
-- Konteksty zadań (np. Telefon, Komputer, Na mieście)
-- Notatki przy zadaniach i projektach
-- Automatyczne kopie zapasowe co 5 minut
-- Eksport i import danych (z opcjonalnym szyfrowaniem)
-- Responsywny design (mobile + desktop)
-
-## Dane i synchronizacja
-
-Domyślnie wszystkie dane przechowywane lokalnie w przeglądarce (IndexedDB). Brak konta, brak chmury — Twoje dane są tylko u Ciebie.
-
-Opcjonalnie możesz skonfigurować synchronizację przez Dexie Cloud w Ustawieniach → Synchronizacja.
+In active development. Product and design rationale in `PRODUCT.md` and `DESIGN.md` (Polish).
