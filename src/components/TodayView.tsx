@@ -464,7 +464,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
       .sort((a, b) => a.project.name.localeCompare(b.project.name));
   }, [displayBlock, blockUndoneTasks, blockDoneTasks, projects, notes]);
 
-  const dateLabel = now.toLocaleDateString('en-US', {
+  const dateLabel = now.toLocaleDateString(navigator.language, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -1209,7 +1209,7 @@ export function TodayView({ areas, lifters, projects, tasks, contexts, workBlock
                                 {note.title && <div className="block-note-title">{note.title}</div>}
                                 <div className="block-note-content">{renderMarkdown(note.content)}</div>
                                 <div className="block-note-meta">
-                                  {new Date(note.updatedAt).toLocaleDateString('en-US', { day: 'numeric', month: 'short' })}
+                                  {new Date(note.updatedAt).toLocaleDateString(navigator.language, { day: 'numeric', month: 'short' })}
                                   <button
                                     className="block-note-delete"
                                     onClick={() => onDeleteNote(note.id)}

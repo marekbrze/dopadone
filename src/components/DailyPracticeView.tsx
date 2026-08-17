@@ -53,19 +53,19 @@ function countDone(day: DailyPracticeDay): number {
   return n;
 }
 
-function getPolishDayOfWeek(date: Date): string {
-  return date.toLocaleDateString('en-US', { weekday: 'long' });
+function getDayOfWeek(date: Date): string {
+  return date.toLocaleDateString(navigator.language, { weekday: 'long' });
 }
 
-function formatPolishDate(dateStr: string): string {
+function formatFullDate(dateStr: string): string {
   const d = new Date(dateStr + 'T00:00:00');
-  return d.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+  return d.toLocaleDateString(navigator.language, { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 function formatTime(iso: string | null): string {
   if (!iso) return '';
   const d = new Date(iso);
-  return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleTimeString(navigator.language, { hour: '2-digit', minute: '2-digit' });
 }
 
 export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
@@ -154,9 +154,9 @@ export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
         <header className="dp-header">
           <div className="dp-label">Daily practice</div>
           <div className="dp-date">
-            {todayDate.toLocaleDateString('en-US', { day: 'numeric', month: 'long' })}
+            {todayDate.toLocaleDateString(navigator.language, { day: 'numeric', month: 'long' })}
             <span style={{ fontWeight: 400, color: 'var(--text-muted)', marginLeft: 6 }}>
-              {getPolishDayOfWeek(todayDate)}
+              {getDayOfWeek(todayDate)}
             </span>
           </div>
         </header>
@@ -177,7 +177,7 @@ export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
                   <span className="dp-habit-name">{name}</span>
                   {auto && !done && <span className="dp-habit-auto">Looks done</span>}
                 </span>
-                <span className="dp-habit-status">{done ? 'Done' : 'Jeszcze nie'}</span>
+                <span className="dp-habit-status">{done ? 'Done' : 'Not yet'}</span>
               </button>
             );
           })}
@@ -210,7 +210,7 @@ export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
                     if (!isFuture) setSelectedDay(prev => prev === date ? null : date);
                   }}
                   disabled={isFuture}
-                  aria-label={`${formatPolishDate(date)}: ${doneCount}/3${isFuture ?  (future) : ''}`}
+                  aria-label={`${formatFullDate(date)}: ${doneCount}/3${isFuture ? ' (future)' : ''}`}
                 >
                   <span className="dp-day-num">{dayNum}</span>
                   <span className="dp-day-label">{label}</span>
@@ -228,7 +228,7 @@ export function DailyPracticeView({ tasks, projects, dailyPractices }: Props) {
         {isDetailOpen && viewedPractice && (
           <div className="dp-detail">
             <div className="dp-detail-header">
-              <span className="dp-detail-date">{formatPolishDate(viewedDay)}</span>
+              <span className="dp-detail-date">{formatFullDate(viewedDay)}</span>
               <button className="dp-detail-back" onClick={() => setSelectedDay(null)}>Today</button>
             </div>
             <div className="dp-detail-habits">

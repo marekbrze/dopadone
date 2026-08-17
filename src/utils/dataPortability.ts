@@ -285,7 +285,7 @@ export function downloadBlob(blob: Blob, filename: string): void {
 
 export function formatExportDate(iso: string): string {
   try {
-    return new Date(iso).toLocaleString('en-US', {
+    return new Date(iso).toLocaleString(navigator.language, {
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',

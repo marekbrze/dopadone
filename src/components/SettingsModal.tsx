@@ -471,7 +471,7 @@ export function SettingsModal({
                           <span className="settings-area-name">{project.name}</span>
                           {project.archivedAt && (
                             <span style={{ display: 'block', fontSize: '0.78em', opacity: 0.55, marginTop: '2px' }}>
-                              {new Date(project.archivedAt).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}
+                              {new Date(project.archivedAt).toLocaleDateString(navigator.language, { day: 'numeric', month: 'long', year: 'numeric' })}
                             </span>
                           )}
                         </div>

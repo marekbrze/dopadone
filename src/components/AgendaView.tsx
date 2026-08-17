@@ -409,10 +409,10 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
       const dates = getWeekDates(anchorDate);
       const first = new Date(dates[0] + 'T00:00:00');
       const last = new Date(dates[6] + 'T00:00:00');
-      const fmt = (d: Date) => d.toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
+      const fmt = (d: Date) => d.toLocaleDateString(navigator.language, { day: 'numeric', month: 'short' });
       return `${fmt(first)} – ${fmt(last)} ${first.getFullYear()}`;
     }
-    return new Date(anchorDate + 'T00:00:00').toLocaleDateString('en-US', {
+    return new Date(anchorDate + 'T00:00:00').toLocaleDateString(navigator.language, {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
     });
   };
@@ -1309,7 +1309,7 @@ export function AgendaView({ areas, lifters, projects, contexts, tasks, workBloc
                           {note.title && <div className="block-note-title">{note.title}</div>}
                           <div className="block-note-content">{renderMarkdown(note.content)}</div>
                           <div className="block-note-meta">
-                            {new Date(note.updatedAt).toLocaleDateString('en-US', { day: 'numeric', month: 'short' })}
+                            {new Date(note.updatedAt).toLocaleDateString(navigator.language, { day: 'numeric', month: 'short' })}
                             <button
                               className="block-note-delete"
                               onClick={() => onDeleteNote(note.id)}

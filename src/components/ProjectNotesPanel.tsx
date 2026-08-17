@@ -206,7 +206,7 @@ export function ProjectNotesPanel({ notes, onCreate, onUpdate, onDelete }: Props
               )}
 
               <div className="note-meta">
-                {new Date(note.updatedAt).toLocaleDateString('en-US', {
+                {new Date(note.updatedAt).toLocaleDateString(navigator.language, {
                   day: 'numeric', month: 'short', year: 'numeric',
                   hour: '2-digit', minute: '2-digit',
                 })}

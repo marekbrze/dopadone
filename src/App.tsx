@@ -1726,7 +1726,7 @@ export default function App() {
                             {note.content.length > 120 ? '…' : ''}
                           </div>
                           <div className="aggregated-note-meta">
-                            {new Date(note.updatedAt).toLocaleDateString('en-GB', {
+                            {new Date(note.updatedAt).toLocaleDateString(navigator.language, {
                               day: 'numeric', month: 'short', year: 'numeric',
                             })}
                           </div>
